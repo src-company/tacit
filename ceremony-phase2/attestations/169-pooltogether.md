@@ -30,4 +30,4 @@
 The lines above, signed with a key that is already public and linked to you:
 
 - **Method:** Ethereum (`0xDE107B82e3e47eD281D276644b8115548C085C24`, EIP-191) <!-- or replace with a link to a public post / GitHub Gist -->
-- **Signature:** 0xeff3459487c752471fa55574869ed2f6f85663d3de780023d2638c221436877d6e8a1b7d9401ec8457a85c315057b470ae862ca0dd1920982a9ff10a66f579151c```
+- **Signature:** 0xeff3459487c752471fa55574869ed2f6f85663d3de780023d2638c221436877d6e8a1b7d9401ec8457a85c315057b470ae862ca0dd1920982a9ff10a66f579151c
