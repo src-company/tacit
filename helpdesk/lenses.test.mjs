@@ -42,6 +42,11 @@ const SRC = [
 check('mask blanks strings and a trailing comment, nothing else', mask('a >= "b >= c" // d >= e') === 'a >= "' + '\0'.repeat(6) + '" ' + '\0'.repeat(9) && mask('x = 1 > 2') === 'x = 1 > 2');
 check('the masked line is the same length', [`a >= "b >= c" // d`, "x = 'it\\'s'; y", 'z = `t${a}`'].every((l) => mask(l).length === l.length));
 check('an operator inside a string is not matched', plant('const s = "a >= b";\nconst t = 1;', { lens: 'bounds' }) === null);
+check('mask blanks a block comment on the line, code after it stays', mask('const x = 1; /* a >= b */ if (c >= d) go();') === 'const x = 1; ' + '\0'.repeat(12) + ' if (c >= d) go();');
+check('an operator inside an inline block comment is not matched', plant('const x = 1; /* a >= b */\nconst t = 1;', { lens: 'bounds' }) === null);
+check('a line inside a block comment that does not start with * is not changed', plant('/* start\n a >= b\n end */\nconst x = 1;\n', { lens: 'bounds' }) === null);
+check('an operator inside a regex literal is not matched', plant('const re = /a >= b/;\nconst t = 1;', { lens: 'bounds' }) === null);
+check('division is not mistaken for a regex', mask('const y = a / b; if (c >= d) go();') === 'const y = a / b; if (c >= d) go();');
 
 // --- planting: every mutation kind, once, against a line made for it
 const CASES = {
