@@ -372,8 +372,9 @@ if (process.argv[2] === 'serve') {
     if (req.url.startsWith('/helpdesk/')) return nodeApi(req, res).catch(() => { if (!res.headersSent) send(res, 500, { error: 'the help desk could not answer' }); else res.end(); });
     if (req.method === 'POST' && req.url === '/ask') {
       if (!ok(ip)) { res.writeHead(429, { 'content-type': 'application/json' }); return res.end('{"error":"Too many questions, try again in a minute."}'); }
-      let body = ''; req.on('data', (c) => { body += c; if (body.length > 4096) req.destroy(); });
-      req.on('end', async () => { try { const out = await ask(JSON.parse(body).q, { ip }); res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(out)); }
+      let body = '', tooBig = false;
+      req.on('data', (c) => { if (tooBig) return; body += c; if (body.length > 4096) { tooBig = true; body = ''; send(res, 413, { error: 'Question too large.' }); req.destroy(); } });
+      req.on('end', async () => { if (tooBig) return; try { const out = await ask(JSON.parse(body).q, { ip }); res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify(out)); }
         catch (e) { res.writeHead(500, { 'content-type': 'application/json' }); res.end(JSON.stringify({ error: 'Something went wrong.' })); } });
       return;
     }
