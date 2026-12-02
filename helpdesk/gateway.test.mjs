@@ -21,6 +21,8 @@ try {
   check('the public stats can be read from tacit.finance (the review card on /prove/), and only from there', pub.status === 200 && pub.headers.get('access-control-allow-origin') === 'https://tacit.finance' && !pubOther.headers.get('access-control-allow-origin'));
   const r = await fetch(`${B}/ask`, { method: 'POST', headers: { origin: 'https://tacit.finance', 'content-type': 'application/json' }, body: JSON.stringify({ q: 'How many TAC will ever exist?' }) });
   const j = await r.json(); check('a question with no node and no backend gets the plain "offline" reply, with CORS headers', j.unavailable === true && r.headers.get('access-control-allow-origin') === 'https://tacit.finance');
+  let bigStatus = 0, bigJson = null; try { const big = await fetch(`${B}/ask`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: 'x'.repeat(5000) }) }); bigStatus = big.status; bigJson = await big.json().catch(() => null); } catch {}
+  check('an oversized /ask body gets a clean 413, not a dropped socket', bigStatus === 413 && !!bigJson && /large/i.test(bigJson.error || ''), `status=${bigStatus}`);
   const w1 = await (await fetch(`${B}/whoami`, { headers: { 'x-forwarded-for': '1.1.1.1, 2.2.2.2' } })).json();
   check('behind one trusted proxy the client is the LAST forwarded entry', w1.ip === '2.2.2.2', JSON.stringify(w1));
   const w2 = await (await fetch(`${B}/whoami`, { headers: { 'x-forwarded-for': '9.9.9.9, 3.3.3.3' } })).json();
