@@ -1,0 +1,221 @@
+/* Tacit design tokens and base. The palette and the two faces are the live app's own (Graphite):
+   Schibsted Grotesk for words, IBM Plex Mono for amounts, both vendored from dapp/fonts (OFL). */
+@font-face { font-family: 'Schibsted Grotesk'; font-weight: 400 700; font-display: swap; src: url('fonts/schibsted-grotesk-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url('fonts/ibm-plex-mono-400-latin.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 500; font-display: swap; src: url('fonts/ibm-plex-mono-500-latin.woff2') format('woff2'); }
+
+:root {
+  /* Graphite, light */
+  --paper: #E6E6E4;
+  --white: #F1F1EF;
+  --field: #E7E7E6;
+  --raise: #FFFFFF;
+  --card-top: #F7F7F6;
+  --ink: #17181B;
+  --ink-2: #5C5D62;
+  --ink-3: #636468;
+  --line: rgba(23, 24, 27, .10);
+  --line-2: rgba(23, 24, 27, .07);
+  --line-3: rgba(23, 24, 27, .24);
+  --night: #131417;
+  --night-2: #1A1B1F;
+  --night-3: #232428;
+  --n-ink: #E4E4E1;
+  --n-ink-2: #9A9BA1;
+  --n-ink-3: #86878D;
+  --n-line: rgba(228, 228, 225, .09);
+  --tint: #7C7D85;
+  --signal: #F7931A;
+  --signal-2: #E5820C;
+  --signal-ink: #1C1204;
+  --ok: #2F7D55;
+  --err: #C23A22;
+  --risk: #D9822B;
+  --float: 0 1px 2px rgba(23, 24, 27, .05), 0 30px 70px -50px rgba(23, 24, 27, .45);
+
+  --sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --t-13: 13px; --t-15: 15px; --t-17: 17px; --t-21: 21px; --t-28: 28px;
+  --t-36: clamp(28px, 3.2vw, 36px);
+  --t-48: clamp(34px, 4.4vw, 48px);
+  --t-88: clamp(46px, 7.2vw, 88px);
+
+  --r-box: 10px; --r-btn: 8px; --r-sm: 6px;
+  --wrap: 1160px;
+  --gut: clamp(20px, 4vw, 40px);
+  --sec: clamp(80px, 10vw, 136px);
+  --nav-h: 64px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* surface the seal sits on; sections override it */
+  --surface: var(--white);
+}
+
+/* Graphite, dark: the default, as on tacit.finance. Light stays available with data-theme="light". */
+html[data-theme="dark"] {
+  --paper: #131417;
+  --white: #1A1B1F;
+  --field: #232428;
+  --raise: #2A2B31;
+  --card-top: #2A2B2F;
+  --ink: #E4E4E1;
+  --ink-2: #9A9BA1;
+  --ink-3: #86878D;
+  --line: rgba(228, 228, 225, .09);
+  --line-2: rgba(228, 228, 225, .06);
+  --line-3: rgba(228, 228, 225, .22);
+  --night: #0F1013;
+  --ok: #7FB89A;
+  --err: #E5735C;
+  --risk: #E39A4B;
+  --float: 0 0 0 1px rgba(228, 228, 225, .04), 0 40px 90px -50px #000;
+  color-scheme: dark;
+}
+html[data-theme="dark"] .btn-ink:hover { background: #FFFFFF; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 var(--t-17)/1.55 var(--sans); letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+img, svg, canvas, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--signal); color: var(--signal-ink); }
+
+/* ---------- type ---------- */
+.h2 { font-size: var(--t-48); line-height: 1.06; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+.h3 { font-size: var(--t-28); line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; }
+.h4 { font-size: var(--t-21); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+.lead { font-size: var(--t-21); line-height: 1.45; color: var(--ink-2); letter-spacing: -0.012em; text-wrap: pretty; }
+.body { font-size: var(--t-17); line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+.small { font-size: var(--t-15); line-height: 1.5; color: var(--ink-2); }
+.micro { font-size: var(--t-13); line-height: 1.45; color: var(--ink-3); }
+.mono { font-family: var(--mono); font-size: .86em; letter-spacing: 0; font-feature-settings: normal; }
+.num { font-variant-numeric: tabular-nums; }
+.faint { color: var(--ink-3); }
+.link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color .2s var(--ease); }
+.link:hover { text-decoration-color: currentColor; }
+
+/* ---------- layout ---------- */
+.wrap { width: 100%; max-width: calc(var(--wrap) + var(--gut) * 2); margin-inline: auto; padding-inline: var(--gut); }
+
+/* landing section shells: <section class="sec"> holds one <div class="v">, on the page ground */
+.sec { position: relative; }
+.v { position: relative; isolation: isolate; --surface: var(--paper); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 46px; padding: 0 20px; border-radius: var(--r-btn);
+  font: 500 var(--t-15)/1 var(--sans); letter-spacing: -0.01em; white-space: nowrap;
+  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn-lg { height: 52px; padding: 0 24px; font-size: var(--t-17); }
+.btn-sm { height: 36px; padding: 0 14px; font-size: var(--t-13); }
+.btn-signal { background: var(--signal); color: var(--signal-ink); }
+.btn-signal:hover { background: var(--signal-2); }
+.btn-ink { background: var(--ink); color: var(--white); }
+.btn-ink:hover { background: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+.btn-line { box-shadow: inset 0 0 0 1px var(--line); color: inherit; }
+.btn-line:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+
+/* ---------- the seal: a private value, printed over in ASCII security tint ---------- */
+.seal {
+  --s-tint: var(--tint);
+  position: relative; overflow: hidden; container-type: size;
+  display: inline-block; vertical-align: -0.12em;
+  width: var(--w, 6ch); height: .92em; border-radius: 3px;
+  background: color-mix(in srgb, var(--s-tint) 13%, transparent);
+}
+.seal::before {
+  content: '#%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%###%#x#%##x%##';
+  position: absolute; left: 1px; top: 50%; transform: translateY(-50%);
+  font: 500 var(--seal-fs, min(1em, 94cqh))/1 var(--mono); letter-spacing: 0; white-space: nowrap; font-feature-settings: normal;
+  color: color-mix(in srgb, var(--s-tint) 88%, transparent);
+}
+.seal.live::before { animation: seal-tick 4.8s steps(12) infinite; }
+@keyframes seal-tick { to { transform: translate(-12ch, -50%); } }
+/* a seal large enough to hold several rows of characters */
+.seal.rows::before { top: -2px; transform: none; width: calc(100% + 12ch); white-space: normal; word-break: break-all; line-height: 1.04; font-size: var(--seal-fs, 15px); }
+.seal.rows.live::before { animation-name: seal-rows; }
+@keyframes seal-rows { to { transform: translateX(-12ch); } }
+/* a block-sized patch of tint, for larger fields (the clear space on the brand page) */
+.tint-field {
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--tint) 30%, transparent) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--tint) 18%, transparent) 0 1px, transparent 1px 6px),
+    color-mix(in srgb, var(--tint) 7%, var(--surface));
+}
+
+/* ---------- marks ---------- */
+.mark { width: 28px; height: 28px; flex: none; }
+.m-r { fill: none; stroke: currentColor; stroke-width: 2.5; }
+.m-t { fill: none; stroke: var(--signal); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.m-t.m-bar { stroke-width: 2.4; }
+.tk { width: 22px; height: 22px; flex: none; border-radius: 50%; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font: 600 22px/1 var(--sans); letter-spacing: -0.045em; }
+
+/* ---------- address view: middle collapsed by CSS, never cut ---------- */
+.addr { display: inline-flex; max-width: 100%; font-family: var(--mono); font-size: .86em; letter-spacing: 0; }
+.addr > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 4ch; }
+.addr > span:last-child { flex: none; white-space: nowrap; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h);
+  color: var(--ink); background: var(--paper);
+  border-bottom: 1px solid transparent; transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+/* site.js sets the nav's tone from the [data-tone] under it: the landing footer band is night */
+.nav[data-tone="night"] { background: var(--night); color: var(--n-ink); }
+.nav.scrolled { border-bottom-color: color-mix(in srgb, currentColor 10%, transparent); }
+.nav-in { height: 100%; display: flex; align-items: center; gap: 28px; }
+.nav .wordmark { margin-right: auto; }
+.nav-links { display: flex; gap: 26px; font-size: var(--t-15); }
+.nav-links a { opacity: .72; transition: opacity .2s; }
+.nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
+.nav-menu { display: none; height: 40px; padding: 0 12px; border-radius: var(--r-btn); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); font-size: var(--t-15); }
+@media (max-width: 820px) {
+  .nav-links { display: none; }
+  .nav-menu { display: inline-flex; align-items: center; }
+  .nav.open .nav-links { display: flex; flex-direction: column; gap: 0; position: absolute; top: var(--nav-h); left: 0; right: 0; background: inherit; padding: 8px var(--gut) 20px; border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+  .nav.open .nav-links a { padding: 14px 0; font-size: var(--t-21); opacity: 1; border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent); }
+}
+main { display: block; }
+
+/* ---------- ASCII layer (assets/ascii.js) ---------- */
+.ascii-host { isolation: isolate; }
+.ascii-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+/* docs and brand: the page margins carry a faint ASCII lattice on wide screens; the reading column stays clear.
+   The landing and the app keep a plain ground. */
+body.ascii-bg::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--tint) 36%, transparent);
+  -webkit-mask-image: var(--ascii-tile), linear-gradient(90deg, #000 0, #000 calc(50% - var(--ascii-clear) - 44px), transparent calc(50% - var(--ascii-clear)), transparent calc(50% + var(--ascii-clear)), #000 calc(50% + var(--ascii-clear) + 44px), #000 100%);
+  mask-image: var(--ascii-tile), linear-gradient(90deg, #000 0, #000 calc(50% - var(--ascii-clear) - 44px), transparent calc(50% - var(--ascii-clear)), transparent calc(50% + var(--ascii-clear)), #000 calc(50% + var(--ascii-clear) + 44px), #000 100%);
+  -webkit-mask-size: var(--ascii-tw) var(--ascii-th), 100% 100%;
+  mask-size: var(--ascii-tw) var(--ascii-th), 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  opacity: 0; transition: opacity .8s var(--ease);
+}
+body.ascii-bg { --ascii-clear: 680px; }
+body.ascii-bg::before { position: fixed; }
+html.ascii-ready body.ascii-bg::before { opacity: 1; }
+
+/* theme switch in the nav */
+.nav-theme { height: 36px; padding: 0 10px; border-radius: var(--r-btn); font-size: var(--t-13); opacity: .72; }
+.nav-theme:hover { opacity: 1; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
+
+#landing { position: relative; isolation: isolate; }
