@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tacit docs</title>
+<meta name="description" content="Tacit documentation: how to use, verify and build on private finance on Bitcoin, with the zero-knowledge bridge to Ethereum.">
+<meta property="og:title" content="Tacit docs">
+<meta property="og:description" content="Use, verify and build on Tacit. The protocol, the pool, the bridge, the Tacit chain and every deployed address.">
+<meta name="theme-color" content="#131417">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tacit-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body class="ascii-bg">
+<a class="skip" href="#article">Skip to the page</a>
+<header class="dnav">
+  <div class="dnav-in">
+    <div class="dnav-brand">
+      <a class="wordmark" href="../" aria-label="Tacit home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle class="m-r" cx="16" cy="16" r="13"/><path class="m-t" d="M17.5 7L13 22.5Q13 25 18 24"/><path class="m-t m-bar" d="M10 11L21 11"/></svg>tacit</a>
+      <a class="dnav-docs" href="#/">Docs</a>
+    </div>
+    <button class="dsearch" type="button" id="search-open" aria-haspopup="dialog" aria-controls="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6L17 17"/></svg>
+      <span>Search the docs</span>
+      <kbd>/</kbd>
+    </button>
+    <div class="dnav-end">
+      <nav class="dnav-links" aria-label="App">
+        <a href="../#/portfolio">Portfolio</a>
+        <a href="../#/swap">Swap</a>
+        <a href="../#/shield">Shield</a>
+        <a href="../#/bridge">Bridge</a>
+        <a href="../#/defi">DeFi</a>
+        <a href="https://github.com/src-company/tacit" target="_blank" rel="noopener">Source</a>
+      </nav>
+      <button class="dtheme" type="button" id="theme" aria-pressed="false">Light</button>
+      <button class="dmenu" type="button" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
+    </div>
+  </div>
+</header>
+
+<div class="dshell">
+  <aside class="dside" id="side" aria-label="Documentation">
+    <nav class="dside-g dside-app" aria-label="App">
+      <h2>App</h2>
+      <a href="../#/portfolio">Portfolio</a>
+      <a href="../#/swap">Swap</a>
+      <a href="../#/shield">Shield</a>
+      <a href="../#/bridge">Bridge</a>
+      <a href="../#/defi">DeFi</a>
+      <a href="https://github.com/src-company/tacit" target="_blank" rel="noopener">Source</a>
+    </nav>
+    <div class="dside-in" id="side-nav"></div>
+  </aside>
+  <div class="dscrim" id="scrim" hidden></div>
+  <main class="dmain">
+    <article class="dart" id="article" tabindex="-1" aria-live="polite"></article>
+    <nav class="dpn" id="pn" aria-label="Previous and next page"></nav>
+    <p class="dsrc" id="src"></p>
+  </main>
+  <aside class="dtoc" aria-label="On this page">
+    <p class="dtoc-h">On this page</p>
+    <ul id="toc"></ul>
+  </aside>
+</div>
+
+<div class="dsk" id="search" role="dialog" aria-modal="true" aria-label="Search the docs" hidden>
+  <div class="dsk-panel">
+    <div class="dsk-field">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6L17 17"/></svg>
+      <input id="q" type="search" placeholder="Search pages and headings" autocomplete="off" spellcheck="false" aria-controls="results" aria-autocomplete="list">
+      <button type="button" class="dsk-x" id="search-close">Close</button>
+    </div>
+    <ul class="dsk-res" id="results" role="listbox" aria-label="Results"></ul>
+    <p class="dsk-tip">Up and down to move, Enter to open, Esc to close.</p>
+  </div>
+</div>
+
+<script src="../assets/ascii.js" defer></script>
+<script src="content.js" defer></script>
+<script src="docs.js" defer></script>
+</body>
+</html>
