@@ -1,0 +1,9 @@
+.page[data-page="etch"] {
+  .et-more { justify-self: start; font-size: var(--t-13); }
+  .et-extra { display: grid; gap: 8px; }
+  .et-file { display: flex; align-items: center; gap: 10px; min-height: 34px; }
+  .et-file .mini { cursor: pointer; }
+  .et-fn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-13); color: var(--ink-2); }
+  .et-ds { resize: vertical; min-height: 64px; font: 400 var(--t-15)/1.45 var(--sans); }
+  .et-opts { display: grid; gap: 2px; padding: 4px 2px; }
+}

@@ -1,0 +1,260 @@
+<section class="page" data-page="tac" data-title="TAC" data-default-view="buy" data-extra-views="vote delegate propose" data-tone="paper" hidden>
+  <h1 class="vh">TAC</h1>
+  <div class="stage split act-first">
+    <div class="side">
+      <!-- the token: price, chart, facts -->
+      <div class="box tac-ov">
+        <div class="box-head">
+          <span class="box-t tac-t"><img src="assets/tokens/tac.svg" width="28" height="28" alt="">TAC <button type="button" class="qi" aria-label="About TAC" data-tip="21,000,000 TAC, fixed, with no mint authority. Born on Bitcoin at block 948,242 on 7 May 2026. No sale, no VC."></button></span>
+          <span class="seg" data-role="range"><button type="button" data-v="1d" aria-pressed="false">1D</button><button type="button" data-v="1w" aria-pressed="true">1W</button><button type="button" data-v="1m" aria-pressed="false">1M</button><button type="button" data-v="3m" aria-pressed="false">3M</button><button type="button" data-v="all" aria-pressed="false">All</button></span>
+        </div>
+        <div class="tac-price">
+          <span class="tac-px" data-role="px">Loading</span>
+          <span class="tac-ch" data-role="ch"></span>
+          <span class="tac-when" data-role="when"></span>
+        </div>
+        <div class="tac-chart" data-role="chart">
+          <div class="tac-art" data-role="art" data-ascii="flow" data-ascii-size="11" data-ascii-fade="y" aria-hidden="true"></div>
+          <canvas class="tac-cv" data-role="cv" aria-hidden="true" hidden></canvas>
+          <span class="tac-hi" data-role="hi"></span><span class="tac-lo" data-role="lo"></span>
+          <span class="tac-x" data-role="x" aria-hidden="true" hidden></span>
+        </div>
+        <dl class="rows tac-facts">
+          <div><dt>Value of all 21M <button type="button" class="qi" aria-label="About this figure" data-tip="The price times the fixed supply of 21,000,000 TAC."></button></dt><dd class="n" data-role="fdv">None</dd></div>
+          <div><dt>Liquidity <button type="button" class="qi" aria-label="About liquidity" data-tip="What sits in the public TAC pools on Ethereum, summed. Read from DexScreener, like the price and the chart. tacit.finance reads its own pools and the Bitcoin order book too."></button></dt><dd class="n" data-role="liqd">None</dd></div>
+          <div><dt>Volume, 24 hours</dt><dd class="n" data-role="vol">None</dd></div>
+          <div><dt>Supply</dt><dd class="n">21,000,000</dd></div>
+          <div><dt>On Ethereum</dt><dd><button type="button" class="addr" data-copy="0xA1313eb9f3A445606D9583bcAc3ebeB56a858279" title="Copy"><span>0xA1313eb9f3A445606D9583bcAc3ebeB56a8</span><span>58279</span></button></dd></div>
+        </dl>
+      </div>
+
+      <!-- where your TAC sits -->
+      <div class="box tac-mine">
+        <div class="box-head">
+          <span class="box-t">Your TAC <button type="button" class="qi" aria-label="About where TAC sits" data-tip="TAC can sit in seven places at once. The Tacit chain earns a share of every fee; the private pools keep it hidden; the wallet and your Bitcoin address hold it in public."></button></span>
+          <span class="tac-tot n" data-when="in" hidden>0 TAC</span>
+        </div>
+        <div class="box-body">
+          <p class="box-hint" data-when="out">Sign in to see where your TAC sits: on the Tacit chain, in a private pool, in your wallet or on Bitcoin.</p>
+          <dl class="rows" data-when="in" hidden>
+            <div><dt>Tacit chain</dt><dd class="n">0</dd></div>
+            <div><dt>Private pool</dt><dd class="n">0</dd></div>
+            <div><dt>Bitcoin pool</dt><dd class="n">0</dd></div>
+            <div><dt>Pay pool</dt><dd class="n">0</dd></div>
+            <div><dt>Wallet</dt><dd class="n">0</dd></div>
+            <div><dt>Bitcoin address</dt><dd class="n">0</dd></div>
+            <div><dt>For sale on Bitcoin</dt><dd class="n">0</dd></div>
+          </dl>
+        </div>
+        <div class="box-sub"><a href="#/tac/shield">Shield</a><a href="#/bridge/notes">Bitcoin notes</a><a href="#/portfolio">Portfolio</a></div>
+      </div>
+
+      <!-- governance -->
+      <div class="box tac-gov" id="gov">
+        <div class="box-head">
+          <span class="box-t">Governance <button type="button" class="qi" aria-label="About governance" data-tip="TAC holders vote from Ethereum, Bitcoin or the Tacit chain. Votes count the TAC held at the proposal's snapshot block. A vote moves nothing by itself: the ops multisig (2 of 5, one-hour delay, within limits set onchain) carries out what passes."></button></span>
+          <span class="seg" data-role="gov"><button type="button" data-v="vote" aria-pressed="true">Proposals</button><button type="button" data-v="delegate" aria-pressed="false">Delegate</button><button type="button" data-v="propose" aria-pressed="false">Propose</button></span>
+        </div>
+        <div class="box-body">
+          <dl class="rows">
+            <div><dt>Your voting power</dt><dd class="n"><span data-when="out">Sign in to see it</span><span data-when="in" hidden>0 TAC</span></dd></div>
+          </dl>
+
+          <!-- proposals -->
+          <div data-gov="vote" class="tac-gp">
+            <div class="tac-gf">
+              <span class="seg opts" data-role="gfilter"><button type="button" data-v="open" aria-pressed="true">Open</button><button type="button" data-v="tally" aria-pressed="false">To tally</button><button type="button" data-v="closed" aria-pressed="false">Closed</button><button type="button" data-v="all" aria-pressed="false">All</button></span>
+              <button type="button" class="qi" aria-label="How a vote passes" data-tip="It passes when the quorum is met and Yes holds more TAC than No. Abstain counts toward the quorum only. With several Yes options, the one with the most TAC is the outcome."></button>
+            </div>
+            <div class="empty">
+              <div class="empty-art" data-ascii="mark" data-ascii-size="7" data-ascii-scale=".95" aria-hidden="true"></div>
+              <b data-role="gempty">Open proposals load from tacit.finance</b>
+              <p>Each with its time left, the side ahead and the TAC behind it on each chain. This preview has no data feed.</p>
+            </div>
+            <dl class="rows">
+              <div><dt>You vote from <button type="button" class="qi" aria-label="About voting lanes" data-tip="Your Ethereum wallet votes its balance at the snapshot, plus the TAC delegated to you. Your Tacit wallet on Bitcoin proves it holds at least a tier (1, 10, 100 TAC and up) without showing the amount. Tacit chain TAC votes all of it or a tier, from up to 8 notes a vote, and nothing is spent."></button></dt><dd>Ethereum, Bitcoin, Tacit chain</dd></div>
+            </dl>
+          </div>
+
+          <!-- delegate -->
+          <div data-gov="delegate" class="tac-gp" hidden>
+            <div class="fld sm">
+              <div class="fld-top"><span class="fld-l">Delegate to <button type="button" class="qi" aria-label="About delegating" data-tip="Someone you trust votes with the TAC in your Ethereum wallet, on proposals that open after you sign. Your TAC never moves. A vote of your own replaces theirs, and you can take it back any time. Delegations are public."></button></span></div>
+              <input class="fld-to" placeholder="0x... or name.wei" spellcheck="false" aria-label="Delegate to">
+            </div>
+            <dl class="rows">
+              <div><dt>They can</dt>
+                <dd><button type="button" class="rp" data-title="What they can do" data-value="vote" data-choices='[["vote","Vote","With your TAC, on every proposal"],["all","Vote and open proposals","Your TAC counts toward the 100 TAC to open one"]]'><span class="rp-v">Vote</span></button></dd></div>
+              <div><dt>Covers <button type="button" class="qi" aria-label="About what a delegation covers" data-tip="TAC on Bitcoin or on the Tacit chain votes from its own key and is never delegated."></button></dt><dd>Ethereum TAC only</dd></div>
+              <div><dt>Delegated to you</dt><dd class="n"><span data-when="out">Sign in to see it</span><span data-when="in" hidden>0 TAC</span></dd></div>
+            </dl>
+            <button type="button" class="btn go" data-out="Sign in to delegate" data-in="Sign and delegate" data-review-title="Delegate" data-action="Sign and delegate" data-note="Your wallet signs a message naming the delegate. Nothing moves.">Sign in to delegate</button>
+          </div>
+
+          <!-- propose -->
+          <div data-gov="propose" class="tac-gp" data-role="propose" hidden>
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Title</span><span class="tac-cnt" data-count="140">0 of 140</span></div><input class="fld-txt" maxlength="140" placeholder="A short question holders can answer" aria-label="Title"></div>
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Details</span><span class="tac-cnt" data-count="12000">0 of 12,000</span></div><textarea class="fld-txt tac-ta" maxlength="12000" rows="4" placeholder="What you propose, why, and any links" aria-label="Details"></textarea></div>
+            <dl class="rows">
+              <div><dt>Topic</dt>
+                <dd><button type="button" class="rp" data-title="Topic" data-value="general" data-choices='[["general","General"],["parameter","Parameter"],["treasury","Treasury"],["spec-amendment","Spec amendment"],["collateral-engine","Collateral engine"]]'><span class="rp-v">General</span></button></dd></div>
+            </dl>
+            <div class="tac-opts" data-role="opts"></div>
+            <div class="tac-add"><span class="fld-chips"><button type="button" data-add="yes">Add a Yes option</button><button type="button" data-add="no">Add a No option</button></span><span class="tac-cnt" data-role="opt-n"></span></div>
+            <dl class="rows">
+              <div><dt>Open for</dt>
+                <dd><span class="seg opts"><button type="button" data-v="1d" aria-pressed="false">1d</button><button type="button" data-v="3d" aria-pressed="false">3d</button><button type="button" data-v="7d" aria-pressed="true">7d</button><button type="button" data-v="14d" aria-pressed="false">14d</button><button type="button" data-v="30d" aria-pressed="false">30d</button></span></dd></div>
+              <div><dt>Open it from <button type="button" class="qi" aria-label="About where it opens from" data-tip="Opening a proposal takes 100 TAC held on the lane you sign from. Short in the Ethereum wallet, your Tacit chain TAC can make up the rest with a proof that spends nothing."></button></dt>
+                <dd><button type="button" class="rp" data-title="Open it from" data-value="eth" data-choices='[["eth","Ethereum wallet"],["btc","Tacit wallet","On Bitcoin"]]'><span class="rp-v">Ethereum wallet</span></button></dd></div>
+              <div><dt>To open one</dt><dd class="n">100 TAC held</dd></div>
+            </dl>
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Quorum <button type="button" class="qi" aria-label="About the quorum" data-tip="The TAC that must vote, Abstain included, for the result to count. In whole TAC. Leave it empty for none."></button></span><span>TAC, optional</span></div><input class="fld-txt" inputmode="numeric" placeholder="None" aria-label="Quorum in TAC"></div>
+            <button type="button" class="btn go" data-out="Sign in to propose" data-in="Review proposal" data-review-title="New proposal" data-action="Sign and open" data-note="Voting opens once it is signed.">Sign in to propose</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- what TAC does -->
+      <div class="box">
+        <div class="box-head"><span class="box-t">Use your TAC</span></div>
+        <div class="box-body">
+          <nav class="tac-ul" aria-label="Use your TAC">
+            <a href="#/defi/stake"><b>Stake</b><span>A share of every fee on the network</span></a>
+            <a href="#/borrow/tac"><b>Borrow against it</b><span>TACD or TACE, no interest</span></a>
+            <a href="#/defi/farm"><b>Add liquidity</b><span>The TAC and ETH pool pays TAC</span></a>
+            <a href="#/shield?a=tac"><b>Pay less to take out</b><span>Hold 100, 1,000 or 10,000 TAC for 0.25, 0.20 or 0.15%</span></a>
+            <a href="#/portfolio/rewards"><b>More points</b><span>Holding TAC multiplies your daily points</span></a>
+            <a href="#/addresses/shop"><b>Zero addresses</b><span>Paid for in TAC</span></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- buy, sell, bridge, shield -->
+    <div class="box tac-act" id="tac-act">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="TAC">
+          <a href="#/tac/buy" data-view="buy">Buy</a>
+          <a href="#/tac/sell" data-view="sell">Sell</a>
+          <a href="#/tac/bridge" data-view="bridge">Bridge</a>
+          <a href="#/tac/shield" data-view="shield">Shield</a>
+        </nav>
+      </div>
+
+      <!-- buy and sell -->
+      <div data-view="buy sell" data-role="trade">
+        <div class="box-body">
+          <div class="seg full" data-role="venue"><button type="button" data-v="eth" aria-pressed="true">On Ethereum</button><button type="button" data-v="btc" aria-pressed="false">On Bitcoin</button></div>
+          <p class="box-hint" data-role="hint"></p>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You pay</span><span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="You pay"><button type="button" class="ab static" data-role="pay" data-asset="eth" data-chain="Wallet" tabindex="-1"></button></div>
+            <div class="fld-bot"><span class="fld-chips" data-role="quick"></span><span class="fld-usd"></span></div>
+          </div>
+          <button type="button" class="flip" aria-label="Switch buy and sell"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          <div class="fld" data-stamp>
+            <div class="fld-top"><span class="fld-l">You get</span><span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You get" readonly><button type="button" class="ab static" data-role="get" data-asset="tac" data-chain="Wallet" tabindex="-1"></button></div>
+            <div class="fld-bot"><span class="fld-usd">≈ $0</span><span></span></div>
+          </div>
+          <dl class="rows">
+            <div><dt>Order <button type="button" class="qi" aria-label="About order types" data-role="order-tip" data-tip=""></button></dt>
+              <dd><span class="seg opts" data-role="order"><button type="button" data-v="market" aria-pressed="true">Market</button><button type="button" data-v="limit" aria-pressed="false">Limit</button></span></dd></div>
+            <div data-role="route-row"><dt>Route <button type="button" class="qi" aria-label="About routes" data-tip="The Precision pool sets the reference price, and buying there earns points. The Tacit pool is Tacit's own pool, public or private. A split uses both when it pays more than one alone after its extra network fee. Private keeps the size and who traded hidden, inside the private pool."></button></dt>
+              <dd><button type="button" class="rp" data-role="route" data-title="Route" data-value="best" data-choices='[["best","Best price","One pool or both, whichever pays more"],["precision","Precision pool","The reference price, earns points"],["tacit","Tacit pool","Tacit&apos;s own pool"],["split","Split across both","When it pays more than one alone"],["private","Private","Through the Tacit pool, hidden"]]'><span class="rp-v">Best price</span></button></dd></div>
+            <div data-role="rate-row" hidden><dt>Rate <button type="button" class="qi" aria-label="About the rate" data-tip="Estimated here from public market prices. The quote you sign comes live from each venue on tacit.finance."></button></dt><dd class="n" data-role="rate"></dd></div>
+            <div data-role="slip-row"><dt>Slippage <button type="button" class="qi" aria-label="About slippage" data-tip="The most the price may move against you before the trade runs. Past it, the trade stops and only its network fee is spent."></button></dt>
+              <dd><span class="seg opts" data-role="slip"></span></dd></div>
+            <div><dt>Network fee</dt><dd data-role="gas">Ethereum gas, from your wallet</dd></div>
+          </dl>
+
+          <!-- limit: a price, how long it rests -->
+          <div class="tac-lim" data-role="limit" hidden>
+            <div class="fld sm">
+              <div class="fld-top"><span class="fld-l">Limit price</span><span data-role="unit">ETH per TAC</span></div>
+              <input class="fld-txt tac-limp" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Limit price" data-role="lim">
+              <div class="fld-bot"><span class="fld-chips" data-role="px-chips"></span><span data-role="mkt"></span></div>
+            </div>
+            <dl class="rows">
+              <div><dt data-role="rests-l">Rests <button type="button" class="qi" aria-label="About how long it rests" data-role="rests-tip" data-tip=""></button></dt>
+                <dd><button type="button" class="rp" data-role="rests" data-title="Rests" data-value="7d" data-choices='[["1d","1 day"],["7d","7 days"],["30d","30 days"],["gtc","Until cancelled"]]'><span class="rp-v">7 days</span></button></dd></div>
+              <div><dt>You get once filled</dt><dd class="n" data-role="filled">None</dd></div>
+              <div><dt>Against the market</dt><dd class="n" data-role="vs">None</dd></div>
+            </dl>
+            <label class="tg" data-role="parts-tg"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4" width="5" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="4" width="5" height="8" rx="1.2" fill="none" stroke="var(--signal)" stroke-width="1.2"/></svg>
+              <span class="tg-t"><b>Let it fill in parts</b><small>Otherwise one taker must take the whole order</small></span>
+              <input type="checkbox" role="switch" checked aria-label="Let it fill in parts"></label>
+          </div>
+
+          <button type="button" class="btn go" data-out="Sign in to buy" data-in="Review buy" data-review-title="Review" data-action="Buy TAC">Enter an amount</button>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="orders">Your orders</button><a href="#/swap">Swap any asset</a></div>
+      </div>
+
+      <!-- bridge -->
+      <div data-view="bridge" data-role="bridge" hidden>
+        <div class="box-body">
+          <div class="pair">
+            <button type="button" class="rp chain" data-title="From" data-value="bitcoin" data-choices='[["bitcoin","Bitcoin","","btc"],["ethereum","Ethereum","","eth"]]'><span class="rp-l">From</span><span class="rp-v"></span></button>
+            <button type="button" class="flip" data-flip="chains" aria-label="Bridge it the other way"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+            <button type="button" class="rp chain" data-title="To" data-value="ethereum" data-choices='[["bitcoin","Bitcoin","","btc"],["ethereum","Ethereum","","eth"]]'><span class="rp-l">To</span><span class="rp-v"></span></button>
+          </div>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You send <button type="button" class="qi" aria-label="About what you send" data-role="send-tip" data-tip=""></button></span><span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="You send"><button type="button" class="ab static" data-asset="tac" data-chain="Bitcoin" tabindex="-1"></button></div>
+            <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="100">100</button><button type="button" data-fill="1000">1,000</button><button type="button" data-fill="Max">Max</button></span><span class="fld-usd"></span></div>
+          </div>
+          <div class="tac-who" data-role="who"><button type="button" class="lnk" data-role="other" aria-expanded="false">Send it to someone else</button></div>
+          <div class="fld sm" data-role="other-fld" hidden>
+            <div class="fld-top"><span class="fld-l">To</span></div>
+            <input class="fld-to" placeholder="Their Tacit address or name" spellcheck="false" autocomplete="off" aria-label="Their Tacit address or name">
+          </div>
+          <dl class="rows">
+            <div data-role="speed"><dt>Speed <button type="button" class="qi" aria-label="About speed" data-tip="Fast: a provider pays you private TAC on Ethereum within minutes, then takes the TAC you locked once it lands. Standard: no provider and no provider fee."></button></dt>
+              <dd><span class="seg" data-role="speed-seg"><button type="button" data-v="std" aria-pressed="true">Standard</button><button type="button" data-v="fast" aria-pressed="false">Fast</button></span></dd></div>
+            <div data-role="from-row" hidden><dt>From</dt>
+              <dd><button type="button" class="rp" data-role="out-from" data-title="From" data-value="pool" data-choices='[["pool","Private pool","Your private TAC on Ethereum"],["wallet","Your wallet","Made private first, then bridged: two steps"]]'><span class="rp-v">Private pool</span></button></dd></div>
+            <div data-role="arr-row"><dt>Arrives <button type="button" class="qi" aria-label="About where it arrives" data-tip="Private TAC on Ethereum by default. It can also land as public TAC in your wallet, or move on to the Tacit chain once it arrives."></button></dt>
+              <dd><button type="button" class="rp" data-title="Arrives" data-value="pool" data-choices='[["pool","Private, on Ethereum","Ready to send, swap or farm"],["wallet","Public, in your wallet","Made public when it lands"],["chain","Tacit chain","Moved on when it lands"]]'><span class="rp-v">Private, on Ethereum</span></button></dd></div>
+            <div data-role="arr-txt" hidden><dt>Arrives</dt><dd>At your Bitcoin address</dd></div>
+            <div><dt>Time <button type="button" class="qi" aria-label="About the time" data-role="time-tip" data-tip=""></button></dt><dd data-role="time">About 4 hours</dd></div>
+            <div><dt>Bitcoin fee <button type="button" class="qi" aria-label="About the Bitcoin fee" data-role="btc-tip" data-tip=""></button></dt><dd data-role="btc-fee">In sats</dd></div>
+            <div><dt data-role="fee-l">Relay fee</dt><dd data-role="fee">None, the relay sends it</dd></div>
+            <div data-role="min-row" hidden><dt>Limits</dt><dd class="n" data-role="min"></dd></div>
+            <div data-role="stall-row" hidden><dt>If it stalls</dt><dd>Your lock opens again after 12 to 48 hours</dd></div>
+          </dl>
+          <button type="button" class="btn go" data-out="Sign in to bridge" data-in="Review bridge" data-review-title="Review bridge" data-action="Bridge" data-note="">Enter an amount</button>
+        </div>
+        <div class="box-sub"><a href="#/bridge">Every route</a><a href="#/bridge/notes">Your Bitcoin notes</a></div>
+      </div>
+
+      <!-- shield -->
+      <div data-view="shield" data-role="shield" hidden>
+        <div class="box-body">
+          <div class="seg full" data-role="dir"><button type="button" data-v="in" aria-pressed="true">Make private</button><button type="button" data-v="out" aria-pressed="false">Take out</button></div>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l" data-role="amt-l">You shield</span><span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount"><button type="button" class="ab static" data-asset="tac" data-chain="Wallet" tabindex="-1"></button></div>
+            <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span><span class="fld-usd"></span></div>
+          </div>
+          <dl class="rows">
+            <div data-dir="in"><dt>Into <button type="button" class="qi" aria-label="About where it goes" data-tip="The Tacit chain is a zk-rollup for private TAC: sends cost about a cent, land in about a minute, and the TAC there earns a share of every fee. The private pool on Ethereum is where you swap, farm and borrow privately."></button></dt>
+              <dd><button type="button" class="rp" data-role="into" data-title="Into" data-value="chain" data-choices='[["chain","Tacit chain","Earns a share of every fee, sends cost about a cent"],["pool","Private pool","Swap, farm and borrow privately"]]'><span class="rp-v">Tacit chain</span></button></dd></div>
+            <div data-dir="out" hidden><dt>From</dt>
+              <dd><button type="button" class="rp" data-role="from" data-title="From" data-value="chain" data-choices='[["chain","Tacit chain"],["pool","Private pool"]]'><span class="rp-v">Tacit chain</span></button></dd></div>
+            <div data-dir="out" hidden><dt>To</dt>
+              <dd><button type="button" class="rp" data-role="dest" data-title="To" data-value="wallet" data-choices='[["wallet","Your wallet","Public TAC, no ETH needed"],["pool","Private pool","Stays private, on Ethereum"],["btc","Bitcoin","Through the private pool, then the bridge"]]'><span class="rp-v">Your wallet</span></button></dd></div>
+            <div data-role="gas-row"><dt>Gas paid in <button type="button" class="qi" aria-label="About gas" data-tip="In TAC with one signature, so you need no ETH at all: the leader sends it in and takes its fee in TAC. Or in ETH from your wallet, with no fee on top."></button></dt>
+              <dd><button type="button" class="rp" data-title="Gas paid in" data-value="tac" data-choices='[["tac","TAC","One signature, no ETH needed"],["eth","ETH","From your wallet"]]'><span class="rp-v">TAC</span></button></dd></div>
+            <div data-role="gas-txt" hidden><dt>Network fee</dt><dd>Ethereum gas, from your wallet</dd></div>
+            <div><dt>Fee <button type="button" class="qi" aria-label="About the fee" data-tip="On the Tacit chain, shielding pays a small margin, about 0.02% at the pool's size today, and leaving pays 0.1%, at least 0.002 TAC. Each also pays the leader a small fee. Out of the private pool it is 0.30%, or 0.25, 0.20 or 0.15% if you hold 100, 1,000 or 10,000 TAC."></button></dt><dd data-role="fee">About 0.02%</dd></div>
+            <div data-role="earn-row"><dt>Earns</dt><dd>A share of every fee, no lock</dd></div>
+            <div><dt>Time</dt><dd data-role="time">About a minute</dd></div>
+          </dl>
+          <button type="button" class="btn go" data-out="Sign in to shield" data-in="Review" data-review-title="Review" data-action="Shield">Enter an amount</button>
+        </div>
+        <div class="box-sub"><span>TAC on the Tacit chain is staked</span><a href="#/defi/stake">Stake</a></div>
+      </div>
+    </div>
+  </div>
+</section>

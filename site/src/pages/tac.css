@@ -1,0 +1,55 @@
+.page[data-page="tac"] {
+  .tac-t img { width: 28px; height: 28px; }
+  .tac-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; padding: 14px 16px 0; }
+  .tac-px { font: 400 var(--t-48)/1 var(--mono); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .tac-ch { font: 400 var(--t-13)/1 var(--mono); color: var(--ink-2); }
+  .tac-ch[data-z="up"] { color: var(--ok); }
+  .tac-ch[data-z="down"] { color: var(--err); }
+  .tac-when { font-size: var(--t-13); color: var(--ink-3); margin-left: auto; }
+  .tac-chart { position: relative; height: clamp(220px, 32vh, 340px); margin: 10px 0 0; touch-action: pan-y; }
+  .tac-art, .tac-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tac-hi, .tac-lo { position: absolute; right: 16px; font: 400 11.5px/1 var(--mono); color: var(--ink-3); pointer-events: none; }
+  .tac-hi { top: 2px; }
+  .tac-lo { bottom: 6px; }
+  .tac-x { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line-3); pointer-events: none; }
+  .tac-facts { padding: 6px 18px 12px; border-top: 1px solid var(--line); }
+
+  /* your TAC, place by place */
+  .tac-tot { margin-left: auto; font: 400 12.5px/1 var(--mono); color: var(--ink-2); }
+  .tac-mine .box-body { padding-top: 8px; }
+
+  /* governance */
+  .tac-gp { display: grid; gap: 8px; }
+  .tac-gov .box-body > .rows { padding-bottom: 4px; }
+  .tac-gf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tac-gf .seg.opts { flex-wrap: wrap; }
+  .tac-gp .empty { padding: 18px 12px 10px; }
+  .tac-opts { display: grid; gap: 8px; }
+  .tac-abs-t { font-size: var(--t-13); color: var(--ink-2); }
+  .tac-add { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .tac-cnt { font: 400 12px/1 var(--mono); color: var(--ink-3); }
+  .tac-ta { resize: vertical; min-height: 84px; font: 400 14px/1.5 var(--sans); }
+
+  /* the limit order */
+  .tac-lim { display: grid; gap: 8px; }
+  .tac-limp { font: 400 18px/1.3 var(--mono); letter-spacing: -0.02em; }
+  .tac-lim .fld-bot { flex-wrap: wrap; row-gap: 6px; }
+  .tac-lim .fld-bot > span:last-child { font: 400 12px/1 var(--mono); color: var(--ink-3); }
+  .tac-act [data-role="vs"][data-z="warn"] { color: var(--risk); }
+
+  /* the bridge: a second recipient on request */
+  .tac-who { display: flex; justify-content: flex-end; margin: -2px 2px 0; }
+
+  .tac-ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .tac-ul a { display: grid; gap: 3px; padding: 12px 14px; border-radius: 12px; background: var(--field); transition: background-color .15s; }
+  .tac-ul a:hover { background: var(--raise); }
+  .tac-ul b { font-weight: 500; font-size: var(--t-15); color: var(--ink); }
+  .tac-ul span { font-size: var(--t-13); color: var(--ink-2); line-height: 1.4; }
+  #gov, #tac-act { scroll-margin-top: calc(var(--nav-h) + 12px); }
+  @media (max-width: 560px) {
+    .tac-ul { grid-template-columns: minmax(0, 1fr); }
+    .tac-ov .box-head, .tac-gov .box-head { flex-wrap: wrap; row-gap: 10px; }
+    .tac-ov .box-head > .seg, .tac-gov .box-head > .seg { margin-left: 0; width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .tac-px { font-size: var(--t-36); }
+  }
+}

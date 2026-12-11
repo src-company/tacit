@@ -1,0 +1,60 @@
+<section class="page" data-page="etch" data-title="Etch" data-default-view="create" data-tone="paper" hidden>
+  <h1 class="vh">Etch</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="Etch">
+          <a href="#/etch/create" data-view="create">Create</a>
+          <a href="#/etch/find" data-view="find">Discover</a>
+        </nav>
+      </div>
+
+      <div data-view="create" data-role="create">
+        <div class="box-body">
+          <p class="box-hint">Make a token on Bitcoin or Ethereum. It is yours the moment it is sent.</p>
+          <div class="seg full" data-role="chain"><button type="button" data-v="bitcoin" aria-pressed="true">Bitcoin</button><button type="button" data-v="ethereum" aria-pressed="false">Ethereum</button></div>
+          <div class="fields-2">
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Ticker <button type="button" class="qi" aria-label="About the ticker" data-tip="Up to 8 letters or digits. A ticker an earlier asset already uses is shown with that note in Discover."></button></span><span data-role="tk-n">0 of 8</span></div><input class="fld-txt" data-role="tk" placeholder="TICKER" maxlength="8" autocomplete="off" spellcheck="false" aria-label="Ticker" style="text-transform:uppercase"></div>
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Supply</span></div><input class="fld-txt" inputmode="decimal" placeholder="1,000,000" autocomplete="off" aria-label="Supply"></div>
+          </div>
+          <dl class="rows">
+            <div><dt>Decimals <button type="button" class="qi" aria-label="About decimals" data-tip="How finely the token splits. Bitcoin assets take 0, 2, 6 or 8; Ethereum tokens 0, 6, 8 or 18."></button></dt>
+              <dd><span class="seg opts" data-role="dec"></span></dd></div>
+          </dl>
+          <button type="button" class="lnk et-more" data-role="more" aria-expanded="false">Name, logo and more</button>
+          <div class="et-extra" data-role="extra" hidden>
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Name</span><span>optional</span></div><input class="fld-txt" maxlength="64" placeholder="The full name" autocomplete="off" aria-label="Name"></div>
+            <div class="fld sm">
+              <div class="fld-top"><span class="fld-l">Logo <button type="button" class="qi" aria-label="About the logo" data-tip="A PNG, JPEG or WebP image, up to 2 MB. It is pinned with the name, description and link so any wallet can read them."></button></span><span>optional</span></div>
+              <div class="et-file"><label class="mini"><input type="file" accept="image/png,image/jpeg,image/webp" data-role="lg" hidden>Choose an image</label><span class="et-fn" data-role="lg-n">No image</span><button type="button" class="lnk" data-role="lg-x" hidden>Remove</button></div>
+            </div>
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Description</span><span data-role="ds-n">0 of 500</span></div><textarea class="fld-txt et-ds" data-role="ds" maxlength="500" rows="3" placeholder="What it is for" aria-label="Description"></textarea></div>
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Link</span><span>optional</span></div><input class="fld-to" placeholder="https://" spellcheck="false" autocomplete="off" aria-label="Link"></div>
+          </div>
+          <div class="et-opts">
+            <label class="sw" data-on="bitcoin"><span>Publish the supply <button type="button" class="qi" aria-label="About publishing the supply" data-tip="Anyone can check the total against the chain. Off, the supply stays hidden like any Tacit amount."></button></span><input type="checkbox" role="switch" checked aria-label="Publish the supply"></label>
+            <label class="sw" data-on="bitcoin"><span>Mintable <button type="button" class="qi" aria-label="About minting" data-tip="You can issue more later. This is fixed once the token is etched."></button></span><input type="checkbox" role="switch" aria-label="Mintable"></label>
+            <label class="sw" data-on="ethereum" hidden><span>Register it with the Tacit pool <button type="button" class="qi" aria-label="About registering" data-tip="Optional: whoever shields it first registers it otherwise. One more call, sent together with the first when your wallet takes batches."></button></span><input type="checkbox" role="switch" aria-label="Register it with the Tacit pool"></label>
+          </div>
+          <dl class="rows">
+            <div><dt>Network fee <button type="button" class="qi" aria-label="About the network fee" data-tip="On Bitcoin, two small transactions carry the etch, paid in sats from your Tacit wallet. On Ethereum, one deploy paid in ETH. Quoted live once the form is filled."></button></dt><dd class="mute">Quoted live on tacit.finance</dd></div>
+          </dl>
+          <button type="button" class="btn go" data-out="Sign in to etch" data-in="Review token" data-review-title="New token" data-action="Etch it">Sign in to etch</button>
+        </div>
+      </div>
+
+      <div data-view="find" data-role="find" hidden>
+        <div class="box-body">
+          <div class="seg full" data-role="fchain"><button type="button" data-v="bitcoin" aria-pressed="true">Bitcoin</button><button type="button" data-v="ethereum" aria-pressed="false">Ethereum</button></div>
+          <input class="search" type="search" placeholder="Ticker, name or asset ID" aria-label="Search tokens">
+          <div class="empty">
+            <div class="empty-art" data-ascii="mark" data-ascii-size="7" aria-hidden="true"></div>
+            <b>Live on tacit.finance</b>
+            <p data-role="find-p">Every asset etched on Bitcoin, newest first, with its supply when it is published.</p>
+          </div>
+        </div>
+        <div class="box-sub"><span>Etched one?</span><a href="#/etch/create">Make another</a></div>
+      </div>
+    </div>
+  </div>
+</section>

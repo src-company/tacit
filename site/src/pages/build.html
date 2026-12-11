@@ -1,0 +1,181 @@
+<section class="page" data-page="build" data-title="Help build" data-default-view="prove" data-tone="paper" hidden>
+  <h1 class="vh">Help build</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="Help build">
+          <a href="#/build/prove" data-view="prove">Prove</a>
+          <a href="#/build/tasks" data-view="tasks">Tasks</a>
+          <a href="#/build/praxis" data-view="praxis">Praxis</a>
+          <a href="#/build/crowd" data-view="crowd">Crowd</a>
+        </nav>
+      </div>
+
+      <!-- prove, relay, bitcoin: three ways to keep the chain moving -->
+      <div data-view="prove relay bitcoin" data-role="pv">
+        <div class="box-body">
+          <div class="seg full" data-role="pv-seg"><button type="button" data-v="prove" aria-pressed="true">Prove</button><button type="button" data-v="relay" aria-pressed="false">Relay</button><button type="button" data-v="bitcoin" aria-pressed="false">Bitcoin</button></div>
+
+          <!-- prove -->
+          <div class="bd-part" data-pv="prove">
+            <div class="pv-art" data-ascii="flow" data-ascii-size="10" data-ascii-fade="xy" aria-hidden="true"></div>
+            <p class="box-hint">Every block is private transactions, proved on someone's computer. Prove one and earn TAC.</p>
+            <div class="fld sm"><div class="fld-top"><span class="fld-l">Pays to</span></div><input class="fld-to" data-role="pay" placeholder="0x... the address TAC is paid to" spellcheck="false" autocomplete="off" aria-label="Pays to"></div>
+            <dl class="rows">
+              <div><dt>This computer <button type="button" class="qi" aria-label="About the computer" data-tip="A Mac with Apple silicon, or Linux. Windows works in beta through Ubuntu. When the app's relay is busy, the node also proves your own deposits, free, and nothing about them leaves this computer."></button></dt>
+                <dd><span class="seg" data-role="os"><button type="button" data-v="unix" aria-pressed="true">Mac or Linux</button><button type="button" data-v="win" aria-pressed="false">Windows beta</button></span></dd></div>
+            </dl>
+            <div class="bd-steps">
+              <div class="bd-step" data-os="win" hidden>
+                <p class="small">Install Ubuntu: in PowerShell as administrator, then restart.</p>
+                <button type="button" class="bd-cmd" data-copy="wsl --install" title="Copy"><code>wsl --install</code><span>Copy</span></button>
+              </div>
+              <div class="bd-step">
+                <p class="small" data-os="win" hidden>Open Ubuntu from the Start menu and paste this.</p>
+                <button type="button" class="bd-cmd" data-role="cmd" data-copy="curl -fsSL https://tacit.finance/prove.sh | sh -s -- 0xYourAddress" title="Copy"><code>curl -fsSL https://tacit.finance/prove.sh | sh -s -- 0xYourAddress</code><span>Copy</span></button>
+                <p class="micro mute" data-os="unix">Once per computer. Paste it in Terminal.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ink bd-start" data-role="start">Start proving</button>
+            <button type="button" class="lnk bd-send" data-role="send-page">Send this page to my computer</button>
+            <dl class="rows">
+              <div><dt>Provers, proofs and nodes, 24 h</dt><dd class="mute">Live on tacit.finance</dd></div>
+            </dl>
+
+            <h2 class="bd-h">Between proofs</h2>
+            <dl class="rows">
+              <div><dt>Mine contract addresses <button type="button" class="qi" aria-label="About mining addresses" data-tip="While it waits, your node searches for the addresses Tacit's next contracts deploy to, the ones starting with the most zeros. A proof always comes first."></button></dt>
+                <dd><span class="bd-cores"><button type="button" class="mini" data-role="core-less" aria-label="Use one core fewer">Fewer</button><span class="num" data-role="cores">1 core</span><button type="button" class="mini" data-role="core-more" aria-label="Use one core more">More</button></span></dd></div>
+              <div><dt>GPU</dt>
+                <dd><span class="seg opts" aria-label="How hard the GPU works"><button type="button" data-v="off" aria-pressed="true">Off</button><button type="button" data-v="half" aria-pressed="false">Half</button><button type="button" data-v="full" aria-pressed="false">Full</button></span></dd></div>
+            </dl>
+            <label class="sw"><span>Mine on battery too</span><input type="checkbox" role="switch" aria-label="Mine on battery too"></label>
+
+            <h2 class="bd-h">More ways to help</h2>
+            <div class="list">
+              <div class="li">
+                <div class="who"><div><b>Prove Bitcoin <button type="button" class="qi" aria-label="About GPU proving" data-tip="24 GB or more is an RTX 3090, 4090, 5090, A5000 or bigger. It also takes turns at Bitcoin batches. Pool proofs and GPU jobs are different work: points, not the number of jobs, set the TAC."></button></b><small>Linux, CUDA 12, an NVIDIA card with 24 GB or more. No key, no ETH.</small></div></div>
+                <div class="li-acts"><button type="button" class="mini" data-role="gpu-cmd" data-copy="curl -fsSL https://tacit.finance/prove-gpu.sh | sh -s -- 0xYourAddress">Copy the line</button></div>
+              </div>
+              <div class="li">
+                <div class="who"><div><b>Review Tacit's code</b><small>While this computer is idle and plugged in, a small model on it reviews the code and checks other nodes' findings. A proof always comes first.</small></div></div>
+                <div class="li-acts"><button type="button" class="mini" data-copy="curl -fsSL https://tacit.finance/helpdesk-fetch.sh | bash">Copy the line</button></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- relay -->
+          <div class="bd-part" data-pv="relay" hidden>
+            <p class="box-hint">Send proved settles to Ethereum from your own wallet. Each one pays its fee to the wallet that sends it.</p>
+            <div class="list">
+              <div class="li">
+                <div class="who"><div><b>Send a waiting settle</b><small>One settle, from the wallet you sign in with.</small></div></div>
+                <div class="li-acts"><button type="button" class="mini" data-open="settle">Send one</button></div>
+              </div>
+            </div>
+            <label class="sw"><span>Send them while this tab is open <button type="button" class="qi" aria-label="About sending from this tab" data-tip="A relay account kept in this browser sends each settle whose fee covers its gas with 20% to spare. It sends through Flashbots Protect, so a settle another wallet sends first costs nothing."></button></span><input type="checkbox" role="switch" aria-label="Send them while this tab is open"></label>
+
+            <h2 class="bd-h">Run it on your machine</h2>
+            <div class="list">
+              <div class="li">
+                <div class="who"><div><b>Runner</b><small>One key advances the relay, lands published proofs and sends the board's settles for their fees. With no key, it keeps the board public on Nostr.</small></div></div>
+                <div class="li-acts"><button type="button" class="mini" data-copy="git clone https://github.com/src-company/tacit&#10;cd tacit &amp;&amp; npm ci --omit=dev&#10;RUNNER_KEY=0x... node tools/community-runner.mjs">Copy the lines</button></div>
+              </div>
+              <div class="li">
+                <div class="who"><div><b>Forwarder <button type="button" class="qi" aria-label="About forwarders" data-tip="The pay page seals each request to the EVM pool relay and sends it through a forwarder. If every forwarder is down, the request goes through Nostr relays; it is never sent directly. Send your address to Tacit to be listed."></button></b><small>Carries private requests. It sees the sender's address and the size and time of each request, never its content, and keeps nothing. A public https address, no key and no ETH.</small></div></div>
+                <div class="li-acts"><button type="button" class="mini" data-copy="FORWARD_URL=https://your.host node tools/community-runner.mjs forward">Copy the line</button></div>
+              </div>
+              <div class="li">
+                <div class="who"><div><b>Pay relay <button type="button" class="qi" aria-label="About pay relays" data-tip="Wallets favour the cheapest relay they can reach and reach it through the private route, so a relay never sees who is asking. It needs Node 20 or newer, git, and cloudflared for the tunnel. Put --onion where --tunnel is to serve it over Tor."></button></b><small>Sends private ETH spends from the pay page, for a fee. List one by staking TAC; it earns while it is on.</small></div></div>
+                <div class="li-acts"><button type="button" class="mini" data-copy="git clone https://github.com/src-company/tacit&#10;cd tacit/worker-relay &amp;&amp; npm ci&#10;node scripts/pay-relay.mjs --tunnel">Copy the lines</button></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- bitcoin -->
+          <div class="bd-part" data-pv="bitcoin" hidden>
+            <p class="box-hint">Two calls anyone can make keep Bitcoin's state current on Ethereum: the header relay and the proofs. When one is behind, move it from your own wallet and pay only the network fee.</p>
+            <dl class="rows">
+              <div><dt>Where things stand</dt><dd class="mute">Live on tacit.finance</dd></div>
+            </dl>
+            <div class="list">
+              <div class="li">
+                <div class="who"><div><b>Advance the header relay</b><small>Sends Bitcoin's block headers to BitcoinLightRelay.advanceTip, which checks each one's proof of work. Up to 40 headers a transaction.</small></div></div>
+                <div class="li-acts"><button type="button" class="mini" data-open="advance">Advance the relay</button></div>
+              </div>
+              <div class="li">
+                <div class="who"><div><b>Submit a proof <button type="button" class="qi" aria-label="About proofs" data-tip="Each proof covers one batch of Bitcoin blocks. Tacit's prover looks for a new batch every 30 seconds. One batch cannot span more than 2,016 blocks."></button></b><small>Any wallet can submit a proof that is still waiting.</small></div></div>
+                <div class="li-acts"><button type="button" class="mini" data-open="proof">Submit the proof</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- tasks: the jobs listed on tacit.finance/tasks -->
+      <div data-view="tasks" hidden>
+        <div class="box-body">
+          <p class="box-hint">Small jobs anyone can do from a wallet. Each repays its network fees in TAC, with a tip.</p>
+          <h2 class="bd-h">Open jobs</h2>
+          <div class="list bd-jobs">
+            <button type="button" class="li" data-job="Deploy the TAC vaults"><div class="who"><div><b>Deploy the TAC vaults</b><small>Put the TAC vaults on Ethereum: 21 transactions, from any wallet.</small></div></div><span class="bd-st">Open</span></button>
+            <button type="button" class="li" data-job="Deploy the next anon.wei"><div class="who"><div><b>Deploy the next anon.wei</b><small>Its next version on Ethereum, its catch-up registry on three chains, and the first points: 21 transactions, from any wallet.</small></div></div><span class="bd-st">Open</span></button>
+            <button type="button" class="li" data-job="Deploy the swap route"><div class="who"><div><b>Deploy the swap route</b><small>One contract for the swap page: 1 transaction, from any wallet.</small></div></div><span class="bd-st">Open</span></button>
+            <button type="button" class="li" data-job="Open the private USDC pool"><div class="who"><div><b>Open the private USDC pool</b><small>Two contracts for USDC's private pool: 2 transactions, from any wallet.</small></div></div><span class="bd-st">Open</span></button>
+            <button type="button" class="li" data-job="Open the private USDT pool"><div class="who"><div><b>Open the private USDT pool</b><small>Two contracts for USDT's private pool: 2 transactions, from any wallet.</small></div></div><span class="bd-st">Open</span></button>
+            <button type="button" class="li" data-job="List TAC on CoinGecko"><div class="who"><div><b>List TAC on CoinGecko</b><small>File the listing request for TAC: about fifteen minutes, paid once.</small></div></div><span class="bd-st">Open</span></button>
+            <button type="button" class="li" data-job="Fix TAC's supply on CoinGecko"><div class="who"><div><b>Fix TAC's supply on CoinGecko</b><small>File the supply update with the right numbers: about 25 minutes, paid once.</small></div></div><span class="bd-st">Open</span></button>
+            <button type="button" class="li" data-job="Bring stuck TAC back into use"><div class="who"><div><b>Bring stuck TAC back into use</b><small>Build one way for providers to put TAC that cannot go home back to work: 300 TAC to the entry that is merged.</small></div></div><span class="bd-st">Open</span></button>
+          </div>
+          <h2 class="bd-h">Done</h2>
+          <div class="list bd-jobs">
+            <button type="button" class="li" data-job="Test the fast bridge" data-done><div class="who"><div><b>Test the fast bridge</b><small>Moving 10 TAC from Bitcoin to Ethereum in minutes: proved on mainnet on 4 and 5 November.</small></div></div><span class="bd-st">Done</span></button>
+            <button type="button" class="li" data-job="Test the USDT bridge" data-done><div class="who"><div><b>Test the USDT bridge</b><small>Sending 5 USDT to Bitcoin and back: the first mainnet round trips of USDT, on 6 November.</small></div></div><span class="bd-st">Done</span></button>
+          </div>
+        </div>
+        <div class="box-sub"><span>Each step is paid to the account that sends it.</span><button type="button" class="link" data-open="how-tasks">How a task pays</button></div>
+      </div>
+
+      <!-- praxis: the key smart contracts on Bitcoin run on, and the EVM pool's ceremony -->
+      <div data-view="praxis" data-role="praxis" hidden>
+        <div class="box-body">
+          <p class="box-hint">The key smart contracts on Bitcoin run on, without changing Bitcoin. If even one contributor threw away their secret, the key cannot be faked.</p>
+          <dl class="rows">
+            <div><dt>Praxis ceremony</dt><dd>Closed 2 Dec 2026</dd></div>
+            <div><dt>Contributions <button type="button" class="qi" aria-label="About the contributions" data-tip="One face for each contribution, in order, sealed by Bitcoin block 978,520."></button></dt><dd class="num">283</dd></div>
+            <div><dt>Took part</dt><dd>250 addresses</dd></div>
+            <div><dt>Paid to them</dt><dd class="num">1,250 TAC</dd></div>
+            <div><dt>Ran for</dt><dd>9 days, 24 Nov to 2 Dec 2026</dd></div>
+          </dl>
+          <input class="search" type="search" data-role="find" placeholder="Find yours: name, 0x address or hash" spellcheck="false" aria-label="Find your contribution">
+          <p class="micro mute" data-role="find-note" hidden>The wall of contributions is read on tacit.finance.</p>
+          <button type="button" class="btn btn-ink bd-start" data-open="key">Get the key</button>
+
+          <h2 class="bd-h">EVM pool ceremony</h2>
+          <dl class="rows">
+            <div><dt>Ethereum pool <button type="button" class="qi" aria-label="About the pool ceremony" data-tip="176 contributions from 120 keys on 26 and 27 September 2026, sealed with Bitcoin block 968,840."></button></dt><dd>176 contributions</dd></div>
+          </dl>
+        </div>
+        <div class="box-sub"><span>How both were run</span><a href="docs/">Read the docs</a></div>
+      </div>
+
+      <div data-view="crowd" data-role="crowd" hidden>
+        <div class="box-body">
+          <dl class="rows">
+            <div><dt>Show</dt>
+              <dd><button type="button" class="rp" data-title="Show" data-value="ecosystem" data-choices='[["code","Code"],["nodes","Nodes"],["ecosystem","Ecosystem"],["swarm","Swarm"],["ceremonies","Ceremonies"],["tasks","Task masters"],["holders","Holders"],["nfts","NFTs"]]'><span class="rp-v">Ecosystem</span></button></dd></div>
+          </dl>
+          <div class="list" data-list="ecosystem">
+            <div class="li"><div class="who"><b>zFi</b></div><span class="li-v">Extensions</span></div>
+            <div class="li"><div class="who"><b>WNS</b></div><span class="li-v">A .wei name for your tacit1 ID</span></div>
+            <div class="li"><div class="who"><b>nani</b></div><span class="li-v">Agentic wallet</span></div>
+          </div>
+          <div class="empty" data-list="other" hidden>
+            <b>Live on tacit.finance</b>
+            <p>Everyone who builds, proves, runs a node or holds TAC, with their totals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+<section class="page" data-page="assets" data-title="Assets" data-tone="paper" hidden>
+  <h1 class="vh">Assets</h1>
+  <div class="stage wide">
+    <div class="box">
+      <div class="box-head">
+        <span class="box-t">Assets</span>
+        <div class="box-end"><input class="search" type="search" placeholder="Search" aria-label="Search assets" data-role="q"></div>
+      </div>
+      <div class="box-body">
+        <div class="list" data-role="list">
+          <div class="li cols" data-q="tac private money bitcoin gas vote">
+            <div class="who"><img src="assets/tokens/tac.svg" alt=""><div><b>TAC <button type="button" class="qi" aria-label="About TAC" data-tip="Private money born on Bitcoin. 21,000,000, fixed, no mint authority. It also pays for gas on the Tacit chain and votes."></button></b><small>Private money born on Bitcoin</small></div></div>
+            <span class="li-v">Bitcoin, Ethereum, Tacit chain</span>
+            <div class="li-acts"><a class="mini" href="#/tac">Buy</a><a class="mini" href="#/shield?a=tac">Shield</a><a class="mini" href="#/bridge?a=tac">Bridge</a></div>
+          </div>
+          <div class="li cols" data-q="teth eth ether private">
+            <div class="who"><img src="assets/tokens/teth.svg" alt=""><div><b>tETH <button type="button" class="qi" aria-label="About tETH" data-tip="ETH made private in the Tacit pool, one for one. Swap, farm and borrow with it while amounts stay hidden."></button></b><small>ETH made private, 1:1</small></div></div>
+            <span class="li-v">Ethereum, Bitcoin</span>
+            <div class="li-acts"><a class="mini" href="#/shield">Shield ETH</a><a class="mini" href="#/bridge?a=teth">Bridge</a><a class="mini" href="#/defi/farm">Farm</a></div>
+          </div>
+          <div class="li cols" data-q="cbtc btc bitcoin private tacbtc">
+            <div class="who"><img src="assets/tokens/cbtc.svg" alt=""><div><b>cBTC <button type="button" class="qi" aria-label="About cBTC" data-tip="Private bitcoin, one for one with BTC locked at your own address, backed by a wstETH bond of 1.5 times. Its public form is tacBTC."></button></b><small>Private bitcoin, 1:1 with BTC you lock</small></div></div>
+            <span class="li-v">Bitcoin, Ethereum</span>
+            <div class="li-acts"><a class="mini" href="#/borrow/btc">Lock BTC</a><a class="mini" href="#/bridge?a=cbtc">Bridge</a></div>
+          </div>
+          <div class="li cols" data-q="cusd dollar usd tacusd">
+            <div class="who"><img src="assets/tokens/cusd.svg" alt=""><div><b>cUSD <button type="button" class="qi" aria-label="About cUSD" data-tip="A private dollar borrowed against cBTC: 150% to mint, liquidated under 130%. Its public form is tacUSD."></button></b><small>A private dollar borrowed against cBTC</small></div></div>
+            <span class="li-v">Ethereum, Bitcoin</span>
+            <div class="li-acts"><a class="mini" href="#/borrow/btc">Borrow</a><a class="mini" href="#/portfolio/send?a=cusd">Send</a><a class="mini" href="#/bridge?a=cusd">Bridge</a></div>
+          </div>
+          <div class="li cols" data-q="tacd dollar usd usdc">
+            <div class="who"><img src="assets/tokens/tacd.svg" alt=""><div><b>TACD <button type="button" class="qi" aria-label="About TACD" data-tip="A dollar borrowed against TAC, with no interest and one fee when you borrow."></button></b><small>A dollar borrowed against TAC</small></div></div>
+            <span class="li-v">Ethereum</span>
+            <div class="li-acts"><a class="mini" href="#/borrow/tac">Borrow</a><a class="mini" href="#/defi/market?p=tacd-usdc">Market</a></div>
+          </div>
+          <div class="li cols" data-q="tace ether eth">
+            <div class="who"><img src="assets/tokens/tace.svg" alt=""><div><b>TACE <button type="button" class="qi" aria-label="About TACE" data-tip="Ether borrowed against TAC, with no interest and one fee when you borrow."></button></b><small>Ether borrowed against TAC</small></div></div>
+            <span class="li-v">Ethereum</span>
+            <div class="li-acts"><a class="mini" href="#/borrow/tac">Borrow</a><a class="mini" href="#/defi/market?p=tace-eth">Market</a></div>
+          </div>
+          <div class="li cols" data-q="spx spx6900 private">
+            <div class="who"><img src="assets/tokens/spx.webp" alt=""><div><b>SPX <button type="button" class="qi" aria-label="About SPX" data-tip="SPX6900, privately: shield it into the Tacit pool, send it, take it out, farm it or bridge it to Bitcoin."></button></b><small>SPX6900, held privately</small></div></div>
+            <span class="li-v">Ethereum, Bitcoin</span>
+            <div class="li-acts"><a class="mini" href="#/shield">Shield</a><a class="mini" href="#/defi/farm?p=spx-tac">Farm</a><a class="mini" href="#/bridge">Bridge</a></div>
+          </div>
+        </div>
+
+        <h2 class="as-h" data-role="farms-h">Farms</h2>
+        <div class="list as-farms" data-role="farms">
+          <a class="li" href="#/defi/farm?p=teth-tac" data-q="teth tac farm private"><div class="who"><span class="as-two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/tac.svg" alt=""></span><div><b>tETH and TAC</b><small>Private pool</small></div></div><span class="as-go">Farm</span></a>
+          <a class="li" href="#/defi/farm?p=teth-cusd" data-q="teth cusd farm private dollar"><div class="who"><span class="as-two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/cusd.svg" alt=""></span><div><b>tETH and cUSD</b><small>Private pool</small></div></div><span class="as-go">Farm</span></a>
+          <a class="li" href="#/defi/farm?p=teth-cbtc" data-q="teth cbtc farm private bitcoin"><div class="who"><span class="as-two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/cbtc.svg" alt=""></span><div><b>tETH and cBTC</b><small>Private pool</small></div></div><span class="as-go">Farm</span></a>
+          <a class="li" href="#/defi/farm?p=teth-spx" data-q="teth spx spx6900 farm private"><div class="who"><span class="as-two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/spx.webp" alt=""></span><div><b>tETH and SPX</b><small>Private pool</small></div></div><span class="as-go">Farm</span></a>
+          <a class="li" href="#/defi/farm?p=spx-tac" data-q="spx spx6900 tac farm private"><div class="who"><span class="as-two"><img src="assets/tokens/spx.webp" alt=""><img src="assets/tokens/tac.svg" alt=""></span><div><b>SPX and TAC</b><small>Private pool</small></div></div><span class="as-go">Farm</span></a>
+          <a class="li" href="#/defi/farm?p=tac-eth" data-q="tac eth farm public"><div class="who"><span class="as-two"><img src="assets/tokens/tac.svg" alt=""><img src="assets/tokens/eth.svg" alt=""></span><div><b>TAC and ETH</b><small>Public pool</small></div></div><span class="as-go">Farm</span></a>
+        </div>
+        <div class="empty" data-role="none" hidden><b>No asset by that name</b><p>Search by ticker or by what it is.</p></div>
+      </div>
+      <div class="box-sub"><span>Missing one?</span><a href="#/etch">Make your own token</a></div>
+    </div>
+  </div>
+</section>

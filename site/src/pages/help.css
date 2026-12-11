@@ -1,0 +1,9 @@
+.page[data-page="help"] {
+  .hp-q { resize: vertical; min-height: 96px; font: 400 var(--t-15)/1.5 var(--sans); }
+  .hp-eg { display: grid; justify-items: start; gap: 6px; padding: 2px; }
+  .hp-eg .lnk { font-size: var(--t-13); text-align: left; }
+  .hp-go { width: 100%; height: 54px; border-radius: 12px; font: 500 15.5px/1 var(--sans); }
+  .hp-go:disabled { opacity: .45; cursor: default; }
+  .hp-out { display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .hp-you { font-size: var(--t-15); line-height: 1.5; color: var(--ink); padding: 0 2px; overflow-wrap: anywhere; }
+}

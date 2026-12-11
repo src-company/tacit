@@ -1,0 +1,30 @@
+.page[data-page="borrow"] {
+  .bw-state { font-size: 12.5px; color: var(--ink-3); }
+  .bw-pos .box-body:first-of-type { padding-top: 14px; }
+  .bw-terms { border-top: 1px solid var(--line); padding-top: 6px; }
+  .bw-terms .rows dd { color: var(--ink); }
+  .bw-mode { display: grid; gap: 8px; }
+
+  /* the gauge: how far the price can fall before liquidation */
+  .bw-room { gap: 10px; padding-top: 14px; }
+  .bw-room-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .bw-room-v { font: 400 var(--t-28)/1 var(--mono); letter-spacing: -0.04em; }
+  .bw-room-v[data-z="warn"] { color: var(--risk); }
+  .bw-room-v[data-z="liq"] { color: var(--err); }
+  .bw-room-bar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--field); }
+  .bw-room-bar i { display: block; height: 100%; width: 0; transition: width .3s var(--ease); }
+  .bw-room-red { background: var(--err); opacity: .8; }
+  .bw-room-amb { background: var(--risk); opacity: .8; }
+  .bw-room-ok { background: var(--ink); opacity: .85; margin-left: auto; }
+  .bw-room-foot { display: flex; justify-content: space-between; gap: 12px; font: 400 11.5px/1.3 var(--mono); color: var(--ink-3); }
+
+  /* five actions on one row: tighter buttons so Withdraw still fits at 375px */
+  .bw-acts > button { padding: 0 6px; min-width: 0; white-space: nowrap; }
+  .bw-pre { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 34px; padding: 0 2px; font-size: var(--t-13); color: var(--ink-2); }
+  .box-sub a { color: var(--ink-2); }
+  .box-sub a:hover { color: var(--ink); }
+
+  @media (max-width: 400px) {
+    .bw-acts > button { font-size: 12px; padding: 0 4px; }
+  }
+}

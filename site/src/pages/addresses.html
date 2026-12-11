@@ -1,0 +1,100 @@
+<section class="page" data-page="addresses" data-title="Shop" data-default-view="shop" data-tone="paper" hidden>
+  <h1 class="vh">Shop</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="Shop">
+          <a href="#/addresses/shop" data-view="shop">Shop</a>
+          <a href="#/addresses/face" data-view="face">FACE</a>
+        </nav>
+      </div>
+
+      <!-- the shop: addresses that start with zeros, and cards -->
+      <div data-view="shop" data-role="shop">
+        <div class="box-body">
+          <div class="seg full" data-role="kind"><button type="button" data-v="addr" aria-pressed="true">Addresses</button><button type="button" data-v="nft" aria-pressed="false">NFTs</button></div>
+
+          <!-- addresses -->
+          <div class="sh-part" data-kind="addr">
+            <p class="box-hint">Each address starts with zeros and comes as a token you use once to deploy any contract there, on Ethereum.</p>
+            <dl class="rows">
+              <div><dt>Leading zeros <button type="button" class="qi" aria-label="About leading zeros" data-tip="The more zeros an address starts with, the rarer it is. Each count on sale gets its own choice once the list loads."></button></dt>
+                <dd><span class="seg opts"><button type="button" data-v="all" aria-pressed="true">All</button></span></dd></div>
+            </dl>
+            <input class="search" type="search" placeholder="Search the addresses" aria-label="Search the addresses" spellcheck="false">
+            <div class="empty">
+              <div class="empty-art" data-ascii="hatch" data-ascii-size="9" aria-hidden="true"></div>
+              <b>Live on tacit.finance</b>
+              <p>What is for sale, each with its price in TAC. A buy sends the token to you, or to an address you name.</p>
+            </div>
+            <dl class="rows">
+              <div><dt>Paid in <button type="button" class="qi" aria-label="About paying" data-tip="A buy pays the price in TAC and nothing else. You can also pay in ETH: it is swapped to TAC in the same step. The shop's contract is verified on Etherscan."></button></dt><dd>TAC, or ETH swapped to TAC</dd></div>
+            </dl>
+            <button type="button" class="lnk sh-more" data-role="deploy-open" aria-expanded="false">Deploy to an address you own</button>
+            <div class="sh-deploy" data-role="deploy" hidden>
+              <div class="fld sm"><div class="fld-top"><span class="fld-l">Token id <button type="button" class="qi" aria-label="About the token id" data-tip="The token that stands for your address: a number, or 0x and hex. Using it deploys once and uses the token up."></button></span></div><input class="fld-txt" placeholder="A number, or 0x and hex" spellcheck="false" autocomplete="off" aria-label="Token id"></div>
+              <dl class="rows">
+                <div><dt>What should it do?</dt>
+                  <dd><span class="seg" data-role="what"><button type="button" data-v="fwd" aria-pressed="true">Pass ETH on</button><button type="button" data-v="code" aria-pressed="false">Run my contract</button></span></dd></div>
+              </dl>
+              <div class="fld sm" data-what="fwd"><div class="fld-top"><span class="fld-l">Send everything that arrives to</span></div><input class="fld-to" placeholder="0x... or name.eth" spellcheck="false" autocomplete="off" aria-label="Send everything that arrives to"></div>
+              <div class="fld sm" data-what="code" hidden><div class="fld-top"><span class="fld-l">Creation bytecode <button type="button" class="qi" aria-label="About the bytecode" data-tip="Your contract's creation code, in hex. It is deployed to the address with no ETH sent along."></button></span></div><textarea class="fld-txt sh-code" rows="3" placeholder="0x6080..." spellcheck="false" aria-label="Creation bytecode in hex"></textarea></div>
+              <button type="button" class="btn go" data-out="Sign in to deploy" data-in="Deploy to it" data-review-title="Deploy to your address" data-action="Deploy" data-note="It uses the token up.">Sign in to deploy</button>
+            </div>
+          </div>
+
+          <!-- NFTs -->
+          <div class="sh-part" data-kind="nft" hidden>
+            <dl class="rows">
+              <div><dt>Collection</dt>
+                <dd><button type="button" class="rp" data-title="Collection" data-value="all" data-choices='[["all","Every collection"],["zombi","Project Zombi"],["zorgz","zOrgz"],["milady","Milady Maker"],["aeon","Project AEON"],["face","FACE Contributors"]]'><span class="rp-v">Every collection</span></button></dd></div>
+              <div><dt>Sort</dt>
+                <dd><span class="seg opts"><button type="button" data-v="cheap" aria-pressed="true">Cheapest first</button><button type="button" data-v="rare" aria-pressed="false">Rarest first</button></span></dd></div>
+            </dl>
+            <div class="empty">
+              <div class="empty-art" data-ascii="mark" data-ascii-size="7" aria-hidden="true"></div>
+              <b>Live on tacit.finance</b>
+              <p>Every card for sale, its rarity rank and its price. Pay in TAC or ETH, or privately with tETH.</p>
+            </div>
+            <dl class="rows">
+              <div><dt>Pay with <button type="button" class="qi" aria-label="About paying" data-tip="TAC from your wallet or from the Tacit chain, ETH from your wallet, or tETH from the private pool, so the buy is not linked to you."></button></dt><dd>TAC, ETH or private tETH</dd></div>
+              <div><dt>Offers <button type="button" class="qi" aria-label="About offers" data-tip="Name the price you would pay. A rising offer starts lower and climbs to the most you set. The seller can take it any time before it ends."></button></dt><dd>Last 1, 3 or 7 days</dd></div>
+              <div><dt>Selling <button type="button" class="qi" aria-label="About selling" data-tip="List a card you hold at a price in TAC, ETH or both, for 1, 3, 7 or 30 days. Only the wallet that listed it can take it off sale."></button></dt><dd>1% fee on a sale</dd></div>
+            </dl>
+            <div class="sh-acts">
+              <button type="button" class="btn btn-line" data-open="sell">Sell a card</button>
+              <button type="button" class="btn btn-line" data-open="mine">Your cards</button>
+            </div>
+          </div>
+        </div>
+        <div class="box-sub" data-kind-sub="nft" hidden><span>Missing a collection?</span><button type="button" class="link" data-open="ask">Ask for it</button></div>
+      </div>
+
+      <!-- FACE: the sale whose biggest buyer wins 0x...FACE -->
+      <div data-view="face" data-role="face" hidden>
+        <div class="box-body">
+          <p class="box-hint">A TAC sale. The biggest buyer wins the address below.</p>
+          <dl class="rows">
+            <div><dt>The prize <button type="button" class="qi" aria-label="About FACE" data-tip="The biggest buyer when the sale sells out, or after 30 days, wins this address."></button></dt>
+              <dd><button type="button" class="addr" data-copy="0x000000000000FACE4aa7d047C56a2981edA19432" title="Copy"><span>0x000000000000FACE</span><span>4aa7d047C56a2981edA19432</span></button></dd></div>
+            <div><dt>Price</dt><dd>5% under the market</dd></div>
+            <div><dt>Bonus <button type="button" class="qi" aria-label="About Z" data-tip="One Z comes with every TAC you buy. Z holds a seat on Tacit's operations multisig."></button></dt><dd>1 Z for every TAC</dd></div>
+            <div><dt>Unlocks</dt><dd>90 days after your buy</dd></div>
+            <div><dt>Ends</dt><dd>At sellout or after 30 days</dd></div>
+          </dl>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You pay</span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="You pay"><button type="button" class="ab static" data-asset="eth" data-chain="Ethereum" tabindex="-1"></button></div>
+            <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="0.1">0.1</button><button type="button" data-fill="0.5">0.5</button><button type="button" data-fill="1">1</button></span><span class="fld-usd"></span></div>
+          </div>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">You get <button type="button" class="qi" aria-label="About what you get" data-tip="TAC at 5% under the market price, and the same number of Z. Both unlock 90 days after the buy."></button></span><span>about, and as many Z</span></div>
+            <div class="fld-row"><input class="fld-amt" placeholder="0" aria-label="You get" readonly><button type="button" class="ab static" data-asset="tac" data-chain="Unlocks in 90 days" tabindex="-1"></button></div>
+          </div>
+          <button type="button" class="btn go" data-out="Sign in to buy" data-in="Review buy" data-review-title="Buy in the FACE sale" data-action="Buy">Sign in to buy</button>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="board">Leaderboard</button><button type="button" class="link" data-open="claim">Your buys</button></div>
+      </div>
+    </div>
+  </div>
+</section>

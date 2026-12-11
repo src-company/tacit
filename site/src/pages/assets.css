@@ -1,0 +1,16 @@
+.page[data-page="assets"] {
+  .as-h { margin: 18px 2px 2px; font: 600 var(--t-15)/1.3 var(--sans); letter-spacing: -0.01em; color: var(--ink); }
+  /* two marks for a pair, the second over the first's edge */
+  .as-two { display: inline-flex; flex: none; }
+  .as-two img { width: 28px; height: 28px; border-radius: 50%; }
+  .as-two img + img { margin-left: -9px; box-shadow: 0 0 0 2px var(--white); }
+  .as-farms .li { color: inherit; min-height: 58px; }
+  .as-farms .li:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-3); }
+  .as-go { font-size: var(--t-13); color: var(--ink-2); }
+  .as-farms .li:hover .as-go { color: var(--ink); }
+  .box-end .search { height: 34px; width: 180px; }
+  @media (max-width: 640px) {
+    .li-v { display: none; }
+    .box-end .search { width: 140px; }
+  }
+}

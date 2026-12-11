@@ -1,0 +1,37 @@
+<section class="page" data-page="shield" data-title="Shield" data-tone="paper" hidden>
+  <h1 class="vh">Shield</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head"><span class="box-t">Shield</span></div>
+      <!-- shield -->
+      <div data-view="shield" data-role="shield">
+        <div class="box-body">
+          <div class="seg full" data-role="dir"><button type="button" data-v="in" aria-pressed="true">Make private</button><button type="button" data-v="out" aria-pressed="false">Take out</button></div>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l" data-role="amt-l">You shield</span><span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount"><button type="button" class="ab" data-pick="eth,tac,usdc,usdt,spx" data-asset="eth" data-chain="Your wallet"></button></div>
+            <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="Max">Max</button></span><span class="fld-bal"></span></div>
+          </div>
+          <dl class="rows">
+            <div data-dir="in"><dt>Into <button type="button" class="qi" aria-label="About where it goes" data-tip="The private pool on Ethereum holds ETH, TAC and dollars as hidden notes: swap, farm and borrow from there. The Tacit chain is a zk-rollup for private TAC: sends cost about a cent and land in about a minute."></button></dt>
+              <dd><button type="button" class="rp" data-role="into" data-title="Into" data-value="pool" data-choices='[["pool","Private pool","Swap, farm and borrow privately"],["chain","Tacit chain","Private TAC, sends cost about a cent"],["pay","Pay pool","Pay anyone privately"]]'><span class="rp-v">Private pool</span></button></dd></div>
+            <div data-dir="in" data-into="pay" hidden><dt>Chain <button type="button" class="qi" aria-label="About the pay pool chains" data-tip="The pay pool runs on Ethereum, Base and Robinhood Chain. ETH goes in as fixed amounts of 0.1, 1, 10 or 100 so deposits look alike; USDC and USDT go in as any amount. Holding ETH there earns points every day."></button></dt>
+              <dd><button type="button" class="rp" data-title="Chain" data-value="ethereum" data-choices='[["ethereum","Ethereum","","eth"],["base","Base"],["robinhood","Robinhood Chain"]]'><span class="rp-v">Ethereum</span></button></dd></div>
+            <div data-dir="out" hidden><dt>From <button type="button" class="qi" aria-label="About where it comes from" data-tip="Pick where the private balance sits now. Your Bitcoin notes go through Bridge instead."></button></dt>
+              <dd><button type="button" class="rp" data-title="From" data-value="pool" data-choices='[["pool","Private pool"],["chain","Tacit chain"],["pay","Pay pool"]]'><span class="rp-v">Private pool</span></button></dd></div>
+            <div data-dir="out" hidden><dt>To</dt>
+              <dd><button type="button" class="rp" data-role="dest" data-title="To" data-value="wallet" data-choices='[["wallet","Your wallet","The address you signed in with"],["other","Another address","Any Ethereum address"]]'><span class="rp-v">Your wallet</span></button></dd></div>
+            <div><dt>Fee <button type="button" class="qi" aria-label="About the fee" data-tip="Going in is free, and shielding TAC from an Ethereum wallet needs no ETH. Taking out costs 0.30% from the pool (0.25 / 0.20 / 0.15% if you hold 100 / 1,000 / 10,000 TAC) or 0.1% from the Tacit chain, at least 0.002 TAC."></button></dt><dd data-role="fee">None</dd></div>
+            <div><dt>Time</dt><dd>About a minute</dd></div>
+          </dl>
+          <div class="fld sm" data-role="to" hidden>
+            <div class="fld-top"><span class="fld-l">To</span></div>
+            <input class="fld-to" placeholder="0x... or name.wei" spellcheck="false" aria-label="Send to">
+          </div>
+          <button type="button" class="btn go" data-out="Sign in to shield" data-in="Review" data-review-title="Review" data-action="Shield" data-note="Proved on your device. Nothing moves until you sign.">Enter an amount</button>
+        </div>
+      </div>
+    </div>
+    <div class="stage-links"><a href="#/tac/shield">Tacit chain</a><a href="#/bridge/notes">Bitcoin notes</a><a href="docs/">How it works</a></div>
+  </div>
+</section>
