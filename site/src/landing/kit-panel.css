@@ -1,0 +1,43 @@
+/* Panel kit, used by Hero, Privacy, Read the papers and Footer: a centred, panel-led layout. Inset panels on the 1160 grid alternate with open, centred
+   headers; panels sit close together, open headers breathe. Everything else is the app's own: Graphite surfaces, the box,
+   fields, rows, buttons, type, and art drawn in characters. */
+.v[data-kit="panel"] {
+  --pn-r: 20px;
+  --pn-gap: 20px;
+  --pn-open: clamp(80px, 9vw, 128px);
+
+  /* a large panel: the app's box, lit from the top, at page scale */
+  .pn-panel {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: var(--pn-r); color: var(--ink); --surface: var(--white);
+    background: linear-gradient(var(--card-top) 0, var(--white) 340px);
+    box-shadow: 0 0 0 1px var(--line), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+  /* an island in the dark set, on either theme: the app's own dark tokens */
+  .pn-night {
+    --paper: #131417; --white: #1A1B1F; --field: #232428; --raise: #2A2B31; --card-top: #2A2B2F;
+    --ink: #E4E4E1; --ink-2: #9A9BA1; --ink-3: #86878D;
+    --line: rgba(228, 228, 225, .09); --line-2: rgba(228, 228, 225, .06); --line-3: rgba(228, 228, 225, .22);
+    --tint: #7C7D85; --surface: #0F1013;
+    --float: 0 0 0 1px rgba(228, 228, 225, .04), 0 40px 90px -50px #000;
+    background: #0F1013; color: var(--ink); color-scheme: dark;
+  }
+  .pn-panel.pn-night { background: #0F1013; box-shadow: 0 0 0 1px var(--line), 0 40px 90px -60px rgb(0 0 0 / .8); }
+
+  /* word values in rows: no tabular figures, so a comma keeps its own width */
+  .rows dd:not(.n) { font-variant-numeric: normal; }
+
+  /* an open, centred header */
+  .pn-head { display: grid; justify-items: center; text-align: center; gap: 18px; max-width: 60rem; margin: 0 auto clamp(40px, 5vw, 56px); }
+  .pn-head .h2 { text-wrap: balance; }
+  .pn-head .lead { max-width: 42rem; text-wrap: balance; }
+
+  /* art zones: a canvas of characters, never under text */
+  .pn-art { position: relative; overflow: hidden; }
+  .pn-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+}
+
+/* big screens: the layout grows with the window, as the app does */
+@media (min-width: 1800px) { .v[data-kit="panel"] > .pn-z { zoom: 1.18; } }
+@media (min-width: 2200px) { .v[data-kit="panel"] > .pn-z { zoom: 1.36; } }
+@media (min-width: 2800px) { .v[data-kit="panel"] > .pn-z { zoom: 1.62; } }

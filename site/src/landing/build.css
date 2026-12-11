@@ -1,0 +1,56 @@
+/* Read the papers: the four papers as light printed sheets in one row on the page ground, two by two on narrow screens.
+   Each sheet is a typeset first page (the mark, a title, one line, then grey bars for text), A4 upright,
+   in the app's light Graphite whatever the page theme. Only hover moves: the sheet lifts a little. */
+#build > .v {
+  padding: var(--pn-open) 0 clamp(56px, 7vw, 104px);
+
+  .pn-head { margin-bottom: clamp(56px, 6vw, 88px); }
+  .papers-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); max-width: 1120px; margin-inline: auto; }
+  .papers-doc { display: block; border-radius: 3px; container-type: inline-size; }
+
+  .papers-sheet {
+    --s-ink: #17181B; --s-ink-2: #5C5D62; --s-bar: rgba(23, 24, 27, .11); --s-bar-2: rgba(23, 24, 27, .22); --s-line: rgba(23, 24, 27, .10);
+    display: flex; flex-direction: column; gap: 4.6cqi;
+    aspect-ratio: 1 / 1.414; padding: 10cqi 9cqi; overflow: hidden;
+    background: #F1F1EF; color: var(--s-ink); border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 24px 50px -30px rgba(0, 0, 0, .7);
+    transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+  }
+  .papers-doc:hover .papers-sheet, .papers-doc:focus-visible .papers-sheet {
+    transform: translateY(-6px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 34px 60px -30px rgba(0, 0, 0, .8);
+  }
+
+  .papers-top {
+    display: flex; align-items: center; gap: 2.4cqi; padding-bottom: 4cqi; margin-bottom: 4cqi; border-bottom: 1px solid var(--s-line);
+    font-size: 5.4cqi; font-weight: 600; letter-spacing: -0.02em;
+    & .mark { width: 7.6cqi; height: 7.6cqi; color: var(--s-ink); }
+  }
+  .papers-title { font-size: 11.4cqi; line-height: 1; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
+  .papers-sub { margin-top: -1.6cqi; margin-bottom: 3cqi; font-size: 5cqi; line-height: 1.3; color: var(--s-ink-2); letter-spacing: -0.01em; white-space: nowrap; }
+
+  /* the last block fills what is left and stops at the bottom margin, like a page */
+  .papers-sheet > :last-child { flex: 1 1 0; min-height: 0; overflow: hidden; }
+
+  /* text drawn as bars: no fake words */
+  .papers-ln { display: grid; gap: 2.5cqi; align-content: start; }
+  .papers-ln i, .papers-ln b { display: block; width: var(--w, 100%); height: 1.5cqi; border-radius: 1cqi; background: var(--s-bar); }
+  .papers-ln b { height: 2.4cqi; background: var(--s-bar-2); margin-block: 1.4cqi .4cqi; }
+  .papers-ln .papers-gap { height: 1.5cqi; background: none; }
+  .papers-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6cqi; }
+  .papers-seal { padding: 4cqi; border-radius: 2.4cqi; outline: 1px dashed var(--s-bar-2); outline-offset: -1px; background: rgba(23, 24, 27, .035);
+    & i { display: block; width: var(--w); height: 2.4cqi; border-radius: 1cqi; background: var(--s-bar-2); } }
+  .papers-code { padding: 4cqi; border-radius: 2cqi; background: rgba(23, 24, 27, .05); }
+  .papers-tab { display: grid; grid-template-columns: 1.4fr 1fr .5fr; border-top: 1px solid var(--s-line);
+    & i { display: block; height: 7.6cqi; border-bottom: 1px solid var(--s-line); position: relative; }
+    & i::after { content: ""; position: absolute; left: 0; top: 50%; width: var(--w); height: 1.5cqi; margin-top: -.75cqi; border-radius: 1cqi; background: var(--s-bar); }
+    & i:nth-child(3n)::after { background: var(--s-bar-2); } }
+
+  .papers-ctas { justify-content: center; margin-top: clamp(48px, 5vw, 72px); }
+
+  @media (max-width: 960px) { .papers-row { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; } }
+}
+html:not([data-theme="dark"]) #build > .v .papers-sheet { background: #FFFFFF; box-shadow: 0 0 0 1px rgba(23, 24, 27, .08), 0 24px 50px -34px rgba(23, 24, 27, .45); }
+@media (prefers-reduced-motion: reduce) {
+  #build > .v .papers-doc:hover .papers-sheet, #build > .v .papers-doc:focus-visible .papers-sheet { transform: none; }
+}

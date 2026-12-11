@@ -1,0 +1,88 @@
+<section class="page" data-page="bridge" data-title="Bridge" data-default-view="bridge" data-tone="paper" hidden>
+  <h1 class="vh">Bridge</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head">
+        <nav class="box-tabs" aria-label="Bridge">
+          <a href="#/bridge" data-view="bridge">Bridge</a>
+          <a href="#/bridge/moving" data-view="moving">Your bridges</a>
+          <a href="#/bridge/notes" data-view="notes" data-label="Bitcoin notes">Notes</a>
+          <a href="#/bridge/providers" data-view="providers">Providers</a>
+        </nav>
+      </div>
+
+      <!-- what you send, what arrives -->
+      <div data-view="bridge" id="br-act">
+        <div class="box-body">
+          <div class="pair">
+            <button type="button" class="rp chain" data-role="from" data-title="From" data-value="bitcoin" data-choices='[["bitcoin","Bitcoin","","btc"],["ethereum","Ethereum","","eth"]]'><span class="rp-l">From</span><span class="rp-v"></span></button>
+            <button type="button" class="flip" data-flip="chains" aria-label="Bridge it the other way"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+            <button type="button" class="rp chain" data-role="to" data-title="To" data-value="ethereum" data-choices='[["bitcoin","Bitcoin","","btc"],["ethereum","Ethereum","","eth"]]'><span class="rp-l">To</span><span class="rp-v"></span></button>
+          </div>
+          <div class="fld" data-role="send-f">
+            <div class="fld-top"><span class="fld-l">You send <button type="button" class="qi" aria-label="About what you send" data-role="send-tip" data-tip=""></button></span>
+              <button type="button" class="rp src" data-role="from-src" data-title="Paid from" data-value="pool" data-choices='[["pool","Private pool","Bridged as it is"],["wallet","Wallet","Made private first, then bridged: two steps"]]' hidden><span class="rp-v"></span></button>
+              <span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="You send"><button type="button" class="ab" data-role="send" data-pick="btc,tac,teth,cbtc,cusd,usdt" data-asset="tac" data-chain="Bitcoin"></button></div>
+            <div class="fld-bot"><span class="fld-chips" data-role="quick"></span><span class="fld-bal"></span></div>
+          </div>
+          <div class="fld" data-stamp data-role="get-f">
+            <div class="fld-top"><span class="fld-l">You get</span>
+              <button type="button" class="rp src" data-role="to-src" data-title="Arrives" data-value="pool" data-choices='[]' hidden><span class="rp-v"></span></button>
+              <span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" placeholder="0" aria-label="You get" readonly><button type="button" class="ab static" data-role="get" data-asset="tac" data-chain="Private, Ethereum" tabindex="-1"></button></div>
+            <div class="fld-bot"><span class="fld-usd">≈ $0</span><button type="button" class="lnk" data-addr aria-expanded="false" data-role="to-other">to someone else</button></div>
+            <input class="fld-to well" placeholder="Their Tacit address or name" spellcheck="false" autocomplete="off" aria-label="Who it goes to" hidden>
+          </div>
+          <dl class="rows">
+            <div data-role="speed"><dt>Speed <button type="button" class="qi" aria-label="About speed" data-tip="Fast: a provider pays you on Ethereum within minutes, and takes what you locked on Bitcoin once it lands. Standard: no provider and no provider fee, a few hours."></button></dt>
+              <dd><span class="seg" data-role="speed-seg"><button type="button" data-v="std" aria-pressed="true">Standard</button><button type="button" data-v="fast" aria-pressed="false">Fast</button></span></dd></div>
+            <div data-role="route-r"><dt>Route</dt><dd data-role="route">Standard, no provider</dd></div>
+            <div><dt>Time <button type="button" class="qi" aria-label="About the time" data-role="time-tip" data-tip=""></button></dt><dd data-role="time">About 4 hours</dd></div>
+            <div><dt>Bitcoin fee <button type="button" class="qi" aria-label="About the Bitcoin fee" data-role="btc-tip" data-tip=""></button></dt><dd data-role="btc-fee">In sats</dd></div>
+            <div><dt data-role="fee-l">Relay fee</dt><dd data-role="fee">None</dd></div>
+            <div data-role="min-r"><dt>Limits</dt><dd data-role="min"></dd></div>
+            <div data-role="stop-r"><dt>If it stops <button type="button" class="qi" aria-label="About a stopped swap" data-tip="Each side is locked on its own chain with a time limit. If the other side never comes, your lock opens again and what you put in comes back to you."></button></dt><dd data-role="stop"></dd></div>
+          </dl>
+          <button type="button" class="btn go" data-out="Sign in to bridge" data-in="Review bridge" data-review-title="Review bridge" data-action="Bridge" data-note="">Enter an amount</button>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="token">Another token</button><a href="docs/">How the bridge works</a></div>
+      </div>
+
+      <div data-view="moving" hidden>
+        <div class="box-body" data-role="moving"></div>
+        <div class="box-sub"><button type="button" class="link" data-open="find">Can't see a bridge?</button><label class="br-ntf"><input type="checkbox" data-role="notify"> Tell me when one arrives</label></div>
+      </div>
+      <div data-view="notes" hidden>
+        <div class="box-body" data-role="notes"></div>
+        <div class="box-sub"><button type="button" class="link" data-open="receive">Receive TAC on Bitcoin</button><span></span></div>
+      </div>
+      <div data-view="providers" hidden>
+        <div class="box-body">
+          <p class="box-hint">Providers bridge and swap across the chains in minutes for a fee. Each swap locks both sides, so a provider never holds your money.</p>
+          <div class="br-pv">
+            <div class="br-pr">
+              <span class="br-ic"><img src="assets/tokens/tac.svg" alt=""></span>
+              <span class="br-n"><b>TAC</b><small>Bitcoin and Ethereum in minutes, both ways</small></span>
+              <span class="br-pt"><b>From 0.30% + 0.1 TAC</b><small>10 to 1,000 TAC a bridge</small></span>
+            </div>
+            <div class="br-pr">
+              <span class="br-ic"><img src="assets/tokens/teth.svg" alt=""></span>
+              <span class="br-n"><b>tETH</b><small>From Bitcoin back to private ETH</small></span>
+              <span class="br-pt"><b>A provider's fee</b><small>from Bitcoin only</small></span>
+            </div>
+            <div class="br-pr">
+              <span class="br-ic two"><img src="assets/tokens/btc.svg" alt=""><img src="assets/tokens/eth.svg" alt=""></span>
+              <span class="br-n"><b>BTC and ETH</b><small>Swap one for the other, both ways</small></span>
+              <span class="br-pt"><b>From 0.30% + 1,000 sats</b><small>at least 50,000 sats</small></span>
+            </div>
+          </div>
+          <dl class="rows">
+            <div><dt>Online now <button type="button" class="qi" aria-label="About providers online" data-tip="Who is online, their fees and the room each has are read live on tacit.finance. The figures above are the default terms a provider starts with."></button></dt><dd class="mute">Live on tacit.finance</dd></div>
+          </dl>
+        </div>
+        <div class="box-sub"><a href="#/defi/provide">Run a provider</a><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>

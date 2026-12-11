@@ -1,0 +1,30 @@
+.page[data-page="build"] {
+  .pv-art { height: 132px; border-radius: 12px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .bd-part { display: grid; gap: 10px; }
+  /* a quiet heading between groups of a part, in sentence case */
+  .bd-h { margin: 14px 2px 0; font: 600 var(--t-15)/1.3 var(--sans); letter-spacing: -0.01em; color: var(--ink); }
+  .bd-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .bd-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  /* a setup line: the command, and a way to copy it */
+  .bd-cmd { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--field); text-align: left; cursor: copy; transition: background-color .15s; }
+  .bd-cmd:hover { background: var(--raise); }
+  .bd-cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 400 12.5px/1.5 var(--mono); color: var(--ink); scrollbar-width: none; }
+  .bd-cmd span { flex: none; font: 500 12px/1 var(--sans); color: var(--ink-2); }
+  .bd-start { width: 100%; height: 54px; border-radius: 12px; font: 500 15.5px/1 var(--sans); }
+  .bd-send { justify-self: center; font-size: var(--t-13); }
+  .bd-cores { display: inline-flex; align-items: center; gap: 8px; }
+  .bd-cores .num { min-width: 6.5em; text-align: center; }
+  .bd-cores .mini:disabled { opacity: .4; cursor: default; }
+  .li .qi { margin-left: 2px; }
+  /* the jobs: each row opens what the job asks and pays */
+  .bd-jobs .li { width: 100%; text-align: left; color: inherit; cursor: pointer; transition: background-color .15s; border-radius: 0; }
+  .bd-jobs .li:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-3); }
+  .bd-jobs .who small { max-width: 44rem; }
+  .bd-st { font-size: var(--t-13); color: var(--ink-2); white-space: nowrap; }
+  .bd-jobs [data-done] .bd-st { color: var(--ink-3); }
+  @media (max-width: 640px) {
+    .li { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .li .li-acts { justify-content: flex-start; }
+    .bd-jobs .li { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+}

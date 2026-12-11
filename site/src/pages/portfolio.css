@@ -1,0 +1,62 @@
+.page[data-page="portfolio"] {
+  .stage.pf { grid-template-columns: minmax(0, 1fr) 380px; }
+  .stage.pf > .side { position: sticky; top: calc(var(--nav-h) + 20px); }
+  .pf-top { gap: 12px; padding-top: 16px; }
+  .pf-out { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .pf-seal { color: var(--ink-3); }
+  .pf-split { display: flex; align-items: center; gap: 14px; font-size: var(--t-13); color: var(--ink-2); }
+  .pf-split .bar { flex: 1; }
+
+  /* the six things a wallet does, each opens over the page */
+  .pf-acts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .pf-a { display: grid; justify-items: center; align-content: center; gap: 8px; height: 76px; border-radius: 14px; background: var(--field); font: 500 13px/1 var(--sans); color: var(--ink); transition: background-color .15s; }
+  .pf-a:hover { background: var(--raise); }
+  .pf-a[aria-current] { background: var(--ink); color: var(--white); }
+  .pf-ic { display: block; width: 22px; height: 22px; }
+  .pf-ic svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .pf-tabs { padding: 18px 16px 0; }
+
+  /* one line per asset */
+  .pf-list { padding-top: 6px; }
+  .pf-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 110px; gap: 12px; text-align: left; min-height: 62px; padding: 10px 8px; margin: 0 -8px; width: calc(100% + 16px); border-radius: 12px; border-bottom: 0; transition: background-color .15s; }
+  button.pf-row:hover, button.pf-row:focus-visible { background: var(--field); }
+  .pf-row .who > span { display: grid; gap: 2px; min-width: 0; }
+  .pf-row .who small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pf-row > .li-v { text-align: right; }
+  .pf-px { color: var(--ink-2); font-size: var(--t-13); }
+  .pf-h { min-height: 0; padding-block: 6px; font-size: var(--t-13); color: var(--ink-3); }
+  .pf-h > span:not(:first-child) { text-align: right; }
+  .pf-list .list { border-top: 1px solid var(--line); padding-top: 4px; }
+
+  .pf-pts { display: grid; gap: 2px; }
+  .pf-pts a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--field); }
+  .pf-pts a:hover { background: var(--raise); }
+  .pf-pts b { font-weight: 500; font-size: var(--t-15); }
+  .pf-pts small { color: var(--ink-2); font-size: var(--t-13); }
+  .pf-wait .empty { padding: 8px 0 4px; justify-items: start; text-align: left; }
+
+  @media (max-width: 1000px) {
+    .stage.pf { grid-template-columns: minmax(0, 1fr); }
+    .stage.pf > .side { position: static; }
+  }
+  @media (max-width: 560px) {
+    .pf-acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pf-a { height: 68px; }
+    .pf-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 2px 12px; }
+    .pf-row .who { grid-row: span 2; }
+    .pf-row > .li-v { grid-column: 2; }
+    .pf-h { display: none; }
+  }
+}
+
+/* an asset's sheet, and the boxes that open over the portfolio */
+.pf-sheet { display: flex; align-items: center; gap: 14px; }
+.pf-sheet img { width: 40px; height: 40px; }
+.pf-sheet div { display: grid; gap: 2px; }
+.pf-sheet b { font: 400 24px/1.1 var(--mono); letter-spacing: -0.03em; }
+.pf-sheet small { color: var(--ink-2); font-size: var(--t-13); }
+.dlg.pop { width: min(480px, calc(100vw - 24px)); background: none; box-shadow: none; overflow: visible; }
+.dlg.pop .pop-box { max-height: calc(100vh - 48px); overflow-y: auto; }
+.dlg.pop .box-head .dlg-x { margin-left: auto; }
+.dlg.pop .pop-in > [data-view] { display: block; }

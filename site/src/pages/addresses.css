@@ -1,0 +1,8 @@
+.page[data-page="addresses"] {
+  .sh-part { display: grid; gap: 10px; }
+  .sh-more { justify-self: start; font-size: var(--t-13); }
+  .sh-deploy { display: grid; gap: 8px; padding-top: 2px; }
+  .sh-code { resize: vertical; min-height: 64px; font: 400 13px/1.45 var(--mono); }
+  .sh-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sh-acts .btn { flex: 1 1 140px; }
+}

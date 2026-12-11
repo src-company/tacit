@@ -1,0 +1,23 @@
+/* Frame kit, used by the Assets section: content on the page ground in a wide centred container, opened by a centred
+   header. Everything else is the app's: Graphite surfaces, rows, art in characters. */
+.v[data-kit="frame"] {
+  --z-gap: clamp(10px, 2.2vw, 32px);
+  --z-wl: 1392px;
+  --z-r: 20px;
+
+  /* a plain section: content on the page ground in a centred container */
+  .fr-plain { width: 100%; max-width: calc(var(--z-wl) + 2 * var(--z-gap)); margin-inline: auto; padding: clamp(56px, 7vw, 112px) var(--z-gap); }
+
+  /* the centred section header: title, then one paragraph */
+  .fr-sh { display: grid; justify-items: center; gap: 18px; max-width: 55rem; margin: 0 auto clamp(36px, 4.4vw, 56px); text-align: center; }
+  .fr-sh .h2 { max-width: 100%; }
+  .fr-sh .lead { max-width: 44rem; }
+
+  .fr-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: color-mix(in srgb, currentColor 38%, transparent); transition: text-decoration-color .2s var(--ease), color .2s var(--ease); }
+  .fr-link:hover { text-decoration-color: currentColor; }
+  .fr-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+}
+@media (min-width: 1800px) { .v[data-kit="frame"] { --z-wl: 1600px; } }
+@media (min-width: 2200px) { .v[data-kit="frame"] { --z-wl: 1880px; } }
+/* words in a value column keep their own spacing; only figures are tabular */
+.v[data-kit="frame"] .rows dd:not(.n) { font-variant-numeric: normal; }

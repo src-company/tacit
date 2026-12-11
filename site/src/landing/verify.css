@@ -1,0 +1,75 @@
+/* Verify: two contract cards side by side, as the app would show them: the ConfidentialPool and the TAC token. Each
+   has its name and network, a printed seal (a guilloché rosette and a ticked rim around the orange t) that turns very
+   slowly, the address with Copy and Etherscan, and three plain facts. Rows, Copy and Etherscan answer the pointer
+   quietly. */
+#verify > .v {
+  .ver { width: 100%; padding: var(--sec) var(--gut, 20px); }
+  .ver-head { display: grid; justify-items: center; gap: 18px; max-width: 46rem; margin: 0 auto clamp(48px, 5.4vw, 80px); text-align: center; }
+  .ver-head .h2, .ver-head .lead { text-wrap: balance; }
+
+  .ver-pair {
+    width: 100%; max-width: 1000px; margin-inline: auto;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start;
+  }
+  .ver-card { min-width: 0; padding: 28px 28px 14px; }
+  .ver-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .ver-name { min-width: 0; display: grid; gap: 4px; }
+  .ver-t { font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; }
+  .ver-net { font-size: var(--t-15); color: var(--ink-3); }
+
+  /* the seal */
+  .ver-seal { flex: none; width: 84px; height: 84px; margin: -6px -4px -6px 0; overflow: visible; }
+  .ver-seal * { fill: none; vector-effect: non-scaling-stroke; }
+  .ver-o { stroke: var(--line-3); stroke-width: 1; }
+  .ver-o2 { stroke: var(--line); }
+  .ver-tk { stroke: color-mix(in srgb, var(--ink-3) 70%, transparent); stroke-width: .8; }
+  .ver-rose { transform-origin: 0 0; transform-box: view-box; }
+  .ver-r1 { stroke: color-mix(in srgb, var(--ink-3) 60%, transparent); stroke-width: .5; }
+  .ver-r2 { stroke: color-mix(in srgb, var(--ink-2) 55%, transparent); stroke-width: .5; }
+  .ver-hole { fill: var(--card-top); stroke: var(--line-3); stroke-width: 1; }
+  .ver-tt path { stroke: var(--signal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ver-tt path + path { stroke-width: 1.4; }
+  .ver-seal-b .ver-rose { transform: rotate(7.5deg); }
+  &.ver-on .ver-rose { animation: ver-turn 160s linear infinite; }
+  &.ver-on .ver-seal-b .ver-rose { animation-direction: reverse; }
+
+  /* address */
+  .ver-addr { display: grid; gap: 12px; margin-top: 24px; padding: 18px 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ver-hex { font: 400 13px/1.5 var(--mono); letter-spacing: -0.01em; color: var(--ink); overflow-wrap: anywhere; }
+  .ver-acts { display: flex; gap: 8px; }
+  .ver-a {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px;
+    font: 500 var(--t-13)/1 var(--sans); color: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: color .15s, background-color .15s, box-shadow .15s;
+  }
+  .ver-a:hover, .ver-a:focus-visible { color: var(--ink); background: var(--field); box-shadow: inset 0 0 0 1px var(--line-3); }
+  .ver-a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .ver-a[data-done] { color: var(--signal); }
+
+  /* facts */
+  .ver-rows { padding: 6px 0 0; margin-inline: -10px; }
+  .ver-rows > div { position: relative; min-height: 46px; padding-inline: 10px; border-radius: 10px; font-size: var(--t-15); transition: background-color .15s; }
+  .ver-rows > div + div::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 1px; background: var(--line); transition: opacity .15s; }
+  .ver-rows > div:hover { background: var(--field); }
+  .ver-rows > div:hover::before, .ver-rows > div:hover + div::before { opacity: 0; }
+  .ver-rows dd { color: var(--ink); font-weight: 500; }
+  .ver-rows dd.n { font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: -0.01em; }
+
+  @media (min-width: 2200px) {
+    .ver-pair { max-width: 1160px; gap: 24px; }
+    .ver-card { padding: 32px 32px 16px; }
+    .ver-hex { font-size: 14px; }
+  }
+  @media (max-width: 860px) {
+    .ver-pair { grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 16px; }
+  }
+  @media (max-width: 420px) {
+    .ver-card { padding: 22px 20px 10px; }
+    .ver-t { font-size: 22px; }
+    .ver-seal { width: 64px; height: 64px; }
+    .ver-hex { font-size: 11.5px; letter-spacing: -0.02em; }
+  }
+  @media (prefers-reduced-motion: reduce) { &.ver-on .ver-rose { animation: none; } }
+}
+@keyframes ver-turn { to { transform: rotate(360deg); } }

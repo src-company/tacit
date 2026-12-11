@@ -1,0 +1,35 @@
+/* Two cards side by side, built the same way so they read as a pair: a title, then three rows. Hidden: the values are
+   seals. Public: the values are in clear, on the app's dark set. Nothing else. */
+#privacy > .v {
+  --priv-pad: clamp(28px, 3.4vw, 48px);
+  padding: var(--pn-open) 0 clamp(40px, 5vw, 72px);
+
+  .pn-head { margin-bottom: clamp(56px, 6vw, 88px); }
+  .priv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pn-gap); max-width: 64rem; margin: 0 auto; }
+  .priv-card { display: grid; align-content: start; gap: clamp(28px, 3vw, 40px); padding: var(--priv-pad); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+
+  .priv-rows { padding: 0; border-top: 1px solid var(--line); }
+  .priv-rows > div { min-height: 56px; margin-inline: -12px; padding-inline: 12px; border-bottom: 1px solid var(--line); font-size: var(--t-15); gap: 20px; transition: background-color .15s var(--ease); }
+  .priv-rows > div:last-child { border-bottom: 0; }
+  .priv-rows dt { color: var(--ink); }
+  .priv-rows dd { color: var(--ink-2); flex: none; }
+  .priv-rows .seal { --seal-fs: 15px; height: 20px; border-radius: 4px; --s-tint: color-mix(in srgb, var(--tint) 70%, var(--ink)); }
+
+  .priv-pub { box-shadow: 0 0 0 1px var(--line-3), 0 40px 90px -60px rgb(0 0 0 / .8); }
+
+  /* hover: the card lifts 2px and its line goes one step brighter; a row takes the next surface step */
+  .priv-card:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line-3), var(--float); }
+  .priv-pub:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent), 0 40px 90px -60px rgb(0 0 0 / .8); }
+  .priv-rows > div:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+
+  @media (max-width: 760px) {
+    .priv-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .priv-rows > div { font-size: var(--t-13); gap: 14px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #privacy > .v .priv-card { transition: box-shadow .2s; }
+  #privacy > .v .priv-card:hover { transform: none; }
+}

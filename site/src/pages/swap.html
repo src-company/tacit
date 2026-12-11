@@ -1,0 +1,42 @@
+<section class="page" data-page="swap" data-title="Swap" data-tone="paper" hidden>
+  <h1 class="vh">Swap</h1>
+  <div class="stage">
+    <div class="box">
+      <div class="box-head"><span class="box-t">Swap</span></div>
+      <!-- swap -->
+      <div data-view="swap" data-role="swap">
+        <div class="box-body">
+          <p class="box-hint" data-role="hint">Private: nothing links the two sides.</p>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l">From</span>
+              <button type="button" class="rp src" data-role="from-src" data-title="Paid from" data-value="wallet" data-choices='[["wallet","Wallet","Public, on Ethereum"],["pool","Private pool","Your private notes on Ethereum"],["chain","Tacit chain","Private TAC"],["bitcoin","Bitcoin","Your Bitcoin wallet"]]'><span class="rp-v"></span></button></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount you pay"><button type="button" class="ab" data-role="pay" data-pick="eth,teth,tac,btc,cbtc,cusd,usdt,usdc" data-asset="eth"></button></div>
+            <div class="fld-bot"><span class="fld-chips" data-role="quick"></span><span class="fld-bal"></span></div>
+          </div>
+          <button type="button" class="flip" aria-label="Swap the two sides"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 16h12" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+          <div class="fld" data-stamp>
+            <div class="fld-top"><span class="fld-l">To</span>
+              <button type="button" class="rp src" data-role="to-src" data-title="Lands in" data-value="wallet" data-choices='[["wallet","Wallet","Your address, public"],["pool","Private pool","Hidden, ready to swap, farm or borrow"],["chain","Tacit chain","Private TAC, sends cost about a cent"],["bitcoin","Bitcoin","Your Bitcoin address"]]'><span class="rp-v"></span></button></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" aria-label="Amount you get" readonly><button type="button" class="ab" data-role="get" data-pick="tac,teth,eth,btc,cbtc,cusd,usdt,usdc" data-asset="usdc"></button></div>
+            <div class="fld-bot"><span class="fld-usd">≈ $0</span><button type="button" class="lnk" data-addr aria-expanded="false">to an address</button></div>
+            <input class="fld-to well" placeholder="Address it goes to: a new 0x… or name.eth" spellcheck="false" autocomplete="off" aria-label="Address it goes to" hidden>
+          </div>
+          <label class="tg"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5.4 7V5.2a2.6 2.6 0 0 1 5.2 0V7" fill="none" stroke="var(--signal)" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <span class="tg-t"><b>Swap privately</b><small data-role="priv-line">your wallet and the address are not linked</small></span>
+            <input type="checkbox" role="switch" data-role="priv" checked aria-label="Swap privately"></label>
+          <dl class="rows" data-role="quote" hidden>
+            <div><dt>Rate <button type="button" class="qi" aria-label="About the rate" data-tip="Estimated here from public market prices. The quote you sign comes live from the venues on tacit.finance."></button></dt><dd class="n" data-role="rate"></dd></div>
+            <div><dt>Route <button type="button" class="qi" aria-label="About the route" data-tip="Private swaps go through the confidential AMM inside the pool, over up to four pools in one route. Swaps in the same batch clear at one price, and their sizes stay hidden, even from the prover."></button></dt><dd data-role="route">Confidential AMM</dd></div>
+            <div><dt>Network fee <button type="button" class="qi" aria-label="About the network fee" data-tip="A private swap is proved, settled and paid for by a relay. Its fee is bound inside the proof, so it cannot take more than you signed for."></button></dt><dd data-role="gas">Paid by the relay</dd></div>
+          </dl>
+          <button type="button" class="btn go" data-out="Sign in to swap" data-in="Review swap" data-review-title="Review swap" data-action="Swap" data-note="Proved in about a minute. Nothing moves until you sign.">Enter an amount</button>
+          <dl class="rows">
+            <div><dt>Slippage <button type="button" class="qi" aria-label="About slippage" data-tip="The most the price may move before the swap stops. If it stops, nothing moves."></button></dt>
+              <dd><span class="seg opts"><button type="button" data-v="0.1%" aria-pressed="false">0.1%</button><button type="button" data-v="0.5%" aria-pressed="true">0.5%</button><button type="button" data-v="1%" aria-pressed="false">1%</button><button type="button" data-v="3%" aria-pressed="false">3%</button></span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+    <div class="stage-links"><a href="#/tac">TAC</a><button type="button" data-open="contracts">Contracts</button><a href="docs/">How it works</a></div>
+  </div>
+</section>

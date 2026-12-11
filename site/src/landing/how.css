@@ -1,0 +1,94 @@
+/* How it works: a centred header (title, then one sentence under it), then the bridge as four small boxes in a
+   row: Bitcoin, Proof, Ethereum, Back. Hairlines join the boxes. A slow loop shows the mechanism, one orange mark at a
+   time: the 24 confirmations fill, the mark runs to Proof whose bytes settle and whose "Signers: None" row lights, then
+   on to Ethereum where the sealed note appears and the check ticks in, then home along the Back card's own line. */
+#how > .v {
+  --how-gap: clamp(36px, 3.6vw, 64px);
+  padding-block: var(--sec);
+
+  .how-head { display: grid; justify-items: center; gap: 18px; text-align: center; margin-bottom: clamp(56px, 7vw, 104px); }
+  .how-head .h2 { text-wrap: balance; }
+  .how-head .lead { max-width: 42rem; font-size: var(--t-17); line-height: 1.5; text-wrap: balance; }
+
+  .how-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--how-gap); }
+  .how-step { display: grid; grid-template-rows: auto auto auto; align-content: start; gap: 16px; min-width: 0; }
+  .how-n { display: flex; align-items: center; gap: 9px; padding: 0 2px; font: 600 var(--t-17)/1.2 var(--sans); letter-spacing: -0.015em; }
+  .how-n img, .how-n svg { flex: none; width: 18px; height: 18px; color: var(--ink-2); }
+  .how-p { padding: 0 2px; font-size: var(--t-15); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; max-width: 17rem; }
+
+  .how-bw { position: relative; }
+  .how-box {
+    display: grid; align-content: space-between; gap: 10px; height: 100%; min-height: 176px; padding: 12px; border-radius: 16px;
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  /* hover: the box lifts 2px and its line goes one step brighter */
+  @media (hover: hover) {
+    .how-step:hover .how-box {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 17%, transparent), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent);
+    }
+  }
+
+  .how-fld { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; }
+  .how-seal { --w: 100%; --seal-fs: 15px; height: 20px; border-radius: 4px; max-width: 8rem; transition: opacity 1s var(--ease); }
+  .how-seal::before { transform: translate(var(--how-x, 0ch), -50%); }
+  .how-eth .how-seal { opacity: var(--how-o, 1); }
+  .how-ab { height: 28px; padding: 0 9px 0 4px; gap: 6px; border-radius: 9px; font-size: 12.5px; }
+  .how-ab .tk { width: 20px; height: 20px; }
+  .how-ab b { font-size: 12.5px; }
+
+  .how-rows { padding: 0 2px; }
+  .how-rows > div { min-height: 26px; margin-inline: -6px; padding-inline: 6px; border-radius: 7px; font-size: 12.5px; transition: background-color .9s var(--ease); }
+  .how-rows dt, .how-rows dd { transition: color .9s var(--ease); }
+  .how-rows dd:not(.n) { font-variant-numeric: normal; }
+  .how-rows > div.lit { background: var(--raise); }
+  .how-rows > div.lit dt { color: var(--ink); }
+
+  /* the check before "Checked", drawn in once the proof arrives */
+  .how-ok { width: 12px; height: 12px; color: var(--ink-2); }
+  .how-ok path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: var(--how-ck, 0); opacity: calc(1 - var(--how-ck, 0)); transition: stroke-dashoffset .8s var(--ease), opacity .3s var(--ease); }
+
+  /* 24 confirmations, one stroke each */
+  .how-conf { display: flex; justify-content: space-between; height: 24px; padding: 6px 10px; border-radius: 8px; background: var(--field); }
+  .how-conf i { display: block; width: 2px; border-radius: 1px; background: var(--line-3); transition: background-color .5s var(--ease); }
+  .how-conf i.on { background: var(--ink-2); }
+
+  /* the proof: a small block of its bytes, printed in the seal's characters; faint until they settle */
+  .how-proof { height: 62px; padding: 8px 10px; border-radius: 10px; background: var(--field); overflow: hidden; }
+  .how-bytes { --w: 100%; --seal-fs: 11px; display: block; height: 100%; border-radius: 3px; background: none; }
+  .how-bytes::before { transform: translateX(var(--how-x, 0ch)); opacity: var(--how-o, 1); transition: opacity .9s var(--ease); }
+
+  /* the way home */
+  .how-way { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 62px; padding: 0 4px; }
+  .how-chain { display: inline-flex; align-items: center; gap: 7px; font: 500 var(--t-13)/1 var(--sans); }
+  .how-chain img { width: 16px; height: 16px; }
+  .how-line { position: relative; height: 1px; background: var(--line-3); }
+
+  /* the hairline to the next box, across the gap */
+  .how-link { position: absolute; left: 100%; top: 50%; width: var(--how-gap); height: 1px; background: var(--line-3); }
+  .how-mark { position: absolute; left: 0; top: -1px; width: 22px; height: 3px; border-radius: 2px; background: var(--signal); opacity: 0; will-change: transform; }
+  .how-line .how-mark { width: 18px; }
+
+  @media (min-width: 1800px) { .how { zoom: 1.16; } }
+  @media (min-width: 2200px) { .how { zoom: 1.34; } }
+
+  /* narrow: the boxes stack, the hairlines run down between them */
+  @media (max-width: 1100px) {
+    --how-gap: 56px;
+    .how-head { gap: 16px; }
+    .how-head .lead { max-width: 30rem; }
+    .how-flow { grid-template-columns: minmax(0, 1fr); max-width: 400px; margin: 0 auto; row-gap: var(--how-gap); }
+    .how-step { gap: 10px; }
+    .how-p { order: 1; max-width: none; margin-bottom: 6px; }
+    .how-bw { order: 2; }
+    .how-box { min-height: 0; }
+    .how-link { left: 11px; top: calc(100% - 1px); width: 1px; height: var(--how-gap); }
+    .how-link .how-mark { left: -1px; top: 0; width: 3px; height: 22px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #how > .v {
+    .how-conf i, .how-box, .how-seal, .how-bytes::before, .how-rows > div, .how-ok path { transition: none; }
+    .how-step:hover .how-box { transform: none; }
+  }
+}

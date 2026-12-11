@@ -1,0 +1,320 @@
+<section class="page" data-page="defi" data-title="DeFi" data-default-view="farm" data-tone="paper" hidden>
+  <h1 class="vh">DeFi</h1>
+  <div class="stage split">
+    <!-- every way to earn, grouped by what pays you -->
+    <div class="side">
+      <!-- liquidity providing: everything that pays you for putting liquidity somewhere -->
+      <div class="box er-ways">
+        <div class="box-head"><span class="box-t">Liquidity providing <button type="button" class="qi" aria-label="About liquidity providing" data-tip="Pick one and its box opens. Farm rates are read live from tacit.finance's public data; the rest are the protocol's own terms. Nothing here locks what you put in."></button></span><span class="box-end mono small" data-role="asof"></span></div>
+        <div class="box-body">
+          <div class="er-g">
+            <div class="er-gh"><b>Farms</b><span>TAC every second, no lock</span></div>
+            <div class="er-h" aria-hidden="true"><span></span><span></span><span>A day</span><span>APR</span></div>
+            <a class="er-r" href="#/defi/farm?p=teth-tac" data-k="farm" data-p="teth-tac">
+              <span class="er-ic two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/tac.svg" alt=""></span>
+              <span class="er-n"><b>tETH and TAC</b><small>Private, from ETH</small></span>
+              <span class="er-d num" data-live="day:0"></span><span class="er-a num" data-live="apr:0"></span>
+            </a>
+            <a class="er-r" href="#/defi/farm?p=teth-cusd" data-k="farm" data-p="teth-cusd">
+              <span class="er-ic two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/cusd.svg" alt=""></span>
+              <span class="er-n"><b>tETH and cUSD</b><small>Private, from ETH</small></span>
+              <span class="er-d num" data-live="day:1"></span><span class="er-a num" data-live="apr:1"></span>
+            </a>
+            <a class="er-r" href="#/defi/farm?p=teth-cbtc" data-k="farm" data-p="teth-cbtc">
+              <span class="er-ic two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/cbtc.svg" alt=""></span>
+              <span class="er-n"><b>tETH and cBTC</b><small>Private, from ETH</small></span>
+              <span class="er-d num" data-live="day:2"></span><span class="er-a num" data-live="apr:2"></span>
+            </a>
+            <a class="er-r" href="#/defi/farm?p=teth-spx" data-k="farm" data-p="teth-spx">
+              <span class="er-ic two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/spx.webp" alt=""></span>
+              <span class="er-n"><b>tETH and SPX</b><small>Private, from ETH</small></span>
+              <span class="er-d num" data-live="day:1001"></span><span class="er-a num" data-live="apr:1001"></span>
+            </a>
+            <a class="er-r" href="#/defi/farm?p=spx-tac" data-k="farm" data-p="spx-tac">
+              <span class="er-ic two"><img src="assets/tokens/spx.webp" alt=""><img src="assets/tokens/tac.svg" alt=""></span>
+              <span class="er-n"><b>SPX and TAC</b><small>Private, from SPX and TAC</small></span>
+              <span class="er-d num" data-live="day:1000"></span><span class="er-a num" data-live="apr:1000"></span>
+            </a>
+            <a class="er-r" href="#/defi/farm?p=tac-eth" data-k="farm" data-p="tac-eth">
+              <span class="er-ic two"><img src="assets/tokens/tac.svg" alt=""><img src="assets/tokens/eth.svg" alt=""></span>
+              <span class="er-n"><b>TAC and ETH</b><small>Public, on Ethereum</small></span>
+              <span class="er-d er-live">On tacit.finance</span><span class="er-a"></span>
+            </a>
+          </div>
+
+          <div class="er-g">
+            <div class="er-gh"><b>Borrow markets</b><span>Where TACE and TACD trade, paid by the day</span></div>
+            <a class="er-r" href="#/defi/market?p=tace-eth" data-k="market" data-p="tace-eth">
+              <span class="er-ic two"><img src="assets/tokens/tace.svg" alt=""><img src="assets/tokens/eth.svg" alt=""></span>
+              <span class="er-n"><b>TACE and ETH</b><small>Peg or backstop range</small></span>
+              <span class="er-d">Up to</span><span class="er-a num" data-live="mkt"></span>
+            </a>
+            <a class="er-r" href="#/defi/market?p=tacd-usdc" data-k="market" data-p="tacd-usdc">
+              <span class="er-ic two"><img src="assets/tokens/tacd.svg" alt=""><img src="assets/tokens/usdc.svg" alt=""></span>
+              <span class="er-n"><b>TACD and USDC</b><small>Peg or backstop range</small></span>
+              <span class="er-d">Up to</span><span class="er-a num" data-live="mkt"></span>
+            </a>
+          </div>
+
+          <div class="er-g">
+            <div class="er-gh"><b>Swap fees</b><span>A cut of every swap through your pool</span></div>
+            <a class="er-r" href="#/defi/lp?p=eth" data-k="lp" data-p="eth">
+              <span class="er-ic two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/usdt.svg" alt=""></span>
+              <span class="er-n"><b>Private pool, any token</b><small>tETH and a token you pick</small></span>
+              <span class="er-t">0.01% to 1% a swap</span>
+            </a>
+            <a class="er-r" href="#/defi/lp?p=btc" data-k="lp" data-p="btc">
+              <span class="er-ic two"><img src="assets/tokens/teth.svg" alt=""><img src="assets/tokens/tac.svg" alt=""></span>
+              <span class="er-n"><b>tETH and TAC on Bitcoin</b><small>The Bitcoin pool</small></span>
+              <span class="er-t">0.30% a swap, plus TAC a day</span>
+            </a>
+          </div>
+
+          <div class="er-g">
+            <div class="er-gh"><b>Bridge liquidity</b><span>Pay people first, take a fee</span></div>
+            <a class="er-r" href="#/defi/provide?s=tac" data-k="provide" data-p="tac">
+              <span class="er-ic"><img src="assets/tokens/tac.svg" alt=""></span>
+              <span class="er-n"><b>Fast TAC bridges</b><small>Pay TAC on Ethereum in minutes</small></span>
+              <span class="er-t">Your fee, up to 5%</span>
+            </a>
+            <a class="er-r" href="#/defi/provide?s=teth" data-k="provide" data-p="teth">
+              <span class="er-ic"><img src="assets/tokens/teth.svg" alt=""></span>
+              <span class="er-n"><b>Fast tETH bridges</b><small>Pay private ETH back on Ethereum</small></span>
+              <span class="er-t">Your fee</span>
+            </a>
+            <a class="er-r" href="#/defi/provide?s=swap" data-k="provide" data-p="swap">
+              <span class="er-ic two"><img src="assets/tokens/btc.svg" alt=""><img src="assets/tokens/eth.svg" alt=""></span>
+              <span class="er-n"><b>BTC and ETH swaps</b><small>Fill swaps both ways</small></span>
+              <span class="er-t">0.30% and 1,000 sats</span>
+            </a>
+          </div>
+        </div>
+        <div class="box-sub"><button type="button" class="link" data-open="mine">Your positions</button><span></span></div>
+      </div>
+
+      <!-- TAC staking -->
+      <div class="box er-ways">
+        <div class="box-head"><span class="box-t">TAC staking</span></div>
+        <div class="box-body">
+          <a class="er-r" href="#/defi/stake" data-k="stake">
+            <span class="er-ic"><img src="assets/tokens/tac.svg" alt=""></span>
+            <span class="er-n"><b>Stake TAC</b><small>Shield it onto the Tacit chain, earn its fees</small></span>
+            <span class="er-t er-live">APY on tacit.finance</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- borrowing: its own page, one box each way -->
+      <div class="box er-ways">
+        <div class="box-head"><span class="box-t">Borrowing</span></div>
+        <div class="box-body">
+          <div class="er-g">
+            <a class="er-r" href="#/borrow/btc">
+              <span class="er-ic two"><img src="assets/tokens/btc.svg" alt=""><img src="assets/tokens/cusd.svg" alt=""></span>
+              <span class="er-n"><b>Against BTC</b><small>Lock BTC at your own address, borrow cUSD</small></span>
+              <span class="er-t">From 150% collateral</span>
+            </a>
+            <a class="er-r" href="#/borrow/tac">
+              <span class="er-ic two"><img src="assets/tokens/tac.svg" alt=""><img src="assets/tokens/tacd.svg" alt=""></span>
+              <span class="er-n"><b>Against TAC</b><small>Borrow TACD or TACE, no interest</small></span>
+              <span class="er-t">From 350% collateral</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- the box for what is picked: only what it takes to act -->
+    <div class="box er-act" id="er-act">
+      <!-- farms -->
+      <div data-view="farm" data-role="farm">
+        <div class="box-head"><span class="box-t er-tt"><span class="er-ic two" data-role="icons"></span><span data-role="title">tETH and TAC</span></span><span class="seg" data-role="dir"><button type="button" data-v="in" aria-pressed="true">Add</button><button type="button" data-v="out" aria-pressed="false">Withdraw</button><button type="button" data-v="claim" aria-pressed="false">Claim</button></span></div>
+        <div class="box-body">
+          <div data-dir="in" class="er-svc">
+            <dl class="rows">
+              <div><dt>Pay with <button type="button" class="qi" aria-label="About paying" data-role="with-tip" data-tip=""></button></dt>
+                <dd><button type="button" class="rp" data-role="with" data-title="Pay with" data-value="eth" data-choices='[]'><span class="rp-v">ETH</span></button></dd></div>
+            </dl>
+            <div class="fld" data-role="f1">
+              <div class="fld-top"><span class="fld-l">You put in</span><span class="src static" data-auto></span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount"><button type="button" class="ab static" data-role="a1" data-asset="eth" data-chain="Ethereum" tabindex="-1"></button></div>
+              <div class="fld-bot"><span class="fld-chips" data-role="quick"></span><span class="fld-usd"></span></div>
+            </div>
+            <div class="fld" data-role="f2" hidden>
+              <div class="fld-top"><span class="fld-l">And</span><span class="src static" data-auto></span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Second amount"><button type="button" class="ab static" data-role="a2" data-asset="tac" data-chain="Private pool" tabindex="-1"></button></div>
+              <div class="fld-bot"><span></span><span class="fld-usd"></span></div>
+            </div>
+          </div>
+
+          <div data-dir="out" class="er-svc" hidden>
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">You take out</span><span>of your liquidity</span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Share in percent"><span class="er-pct">%</span></div>
+              <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="25">25%</button><button type="button" data-fill="50">50%</button><button type="button" data-fill="100">All</button></span><span></span></div>
+            </div>
+            <dl class="rows">
+              <div><dt>As <button type="button" class="qi" aria-label="About taking it out" data-role="as-tip" data-tip=""></button></dt>
+                <dd><button type="button" class="rp" data-role="as" data-title="Take it out as" data-value="both" data-choices='[]'><span class="rp-v">Both</span></button></dd></div>
+            </dl>
+          </div>
+
+          <div data-dir="claim" class="er-svc" hidden>
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">Waiting for you</span><span data-role="rw-unit">wTAC</span></div>
+              <div class="fld-row"><span class="fld-amt amt" data-when="in" hidden>0</span><span class="fld-amt" data-when="out" style="color:var(--ink-3)">Sign in</span></div>
+            </div>
+            <dl class="rows">
+              <div><dt>Then <button type="button" class="qi" aria-label="About claiming" data-role="claim-tip" data-tip=""></button></dt><dd data-role="claim-then"></dd></div>
+            </dl>
+          </div>
+
+          <dl class="rows">
+            <div><dt>In the farm <button type="button" class="qi" aria-label="About the farm's size" data-tip="What the farm holds, at market prices, read live from tacit.finance. The TAC it pays is shared by size, so a bigger farm pays each one less."></button></dt><dd data-role="f-tvl" class="mute">Live on tacit.finance</dd></div>
+            <div><dt>You earn</dt><dd data-role="f-paid">wTAC, every second</dd></div>
+            <div><dt>Swap fee</dt><dd>0.30%, to the farm</dd></div>
+            <div><dt>Lock</dt><dd>None</dd></div>
+          </dl>
+          <button type="button" class="btn go" data-out="Sign in to farm" data-in="Review" data-review-title="Review" data-action="Add to the farm">Enter an amount</button>
+        </div>
+      </div>
+
+      <!-- borrow markets -->
+      <div data-view="market" data-role="market" hidden>
+        <div class="box-head"><span class="box-t er-tt"><span class="er-ic two" data-role="icons"></span><span data-role="title">TACE and ETH</span></span><span class="seg" data-role="dir"><button type="button" data-v="in" aria-pressed="true">Add</button><button type="button" data-v="out" aria-pressed="false">Withdraw</button></span></div>
+        <div class="box-body">
+          <p class="box-hint" data-role="hint">TACE is what Borrow TAC lends against TAC. Your liquidity is where people buy and sell it.</p>
+          <dl class="rows">
+            <div><dt>Range <button type="button" class="qi" aria-label="About the ranges" data-tip="Peg sits close to the price, from 0.9 to 1.111 of it, and earns 0.05% a swap. Backstop covers 0.5 to 2 of the price and earns 0.30% a swap. Outside its range a position stops trading and stops earning."></button></dt>
+              <dd><span class="seg"><button type="button" data-v="peg" aria-pressed="true">Peg, 0.05%</button><button type="button" data-v="back" aria-pressed="false">Backstop, 0.30%</button></span></dd></div>
+          </dl>
+          <div data-dir="in" class="er-svc">
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">You put in</span><span class="src static" data-auto></span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount"><button type="button" class="ab static" data-role="m1" data-asset="tace" data-chain="Ethereum" tabindex="-1"></button></div>
+              <div class="fld-bot"><span></span><span class="fld-usd"></span></div>
+            </div>
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">And</span><span class="src static" data-auto></span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Second amount"><button type="button" class="ab static" data-role="m2" data-asset="eth" data-chain="Ethereum" tabindex="-1"></button></div>
+              <div class="fld-bot"><span></span><span class="fld-usd"></span></div>
+            </div>
+          </div>
+          <div data-dir="out" class="er-svc" hidden>
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">You take out</span><span>of your position</span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Share in percent"><span class="er-pct">%</span></div>
+              <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="25">25%</button><button type="button" data-fill="50">50%</button><button type="button" data-fill="75">75%</button><button type="button" data-fill="100">All</button></span><span></span></div>
+            </div>
+          </div>
+          <dl class="rows">
+            <div><dt>Paid <button type="button" class="qi" aria-label="About daily rewards" data-tip="A fixed pot of TAC each day, shared by the dollar value of liquidity in range, with a cap per dollar. Read live from tacit.finance."></button></dt><dd>TAC, by the day</dd></div>
+            <div><dt>Pot left</dt><dd data-role="mk-pot" class="mute">Live on tacit.finance</dd></div>
+            <div><dt>Ends</dt><dd data-role="mk-end" class="mute">Live on tacit.finance</dd></div>
+            <div><dt>Smallest</dt><dd>$20 of liquidity</dd></div>
+          </dl>
+          <button type="button" class="btn go" data-out="Sign in to add liquidity" data-in="Review" data-review-title="Review" data-action="Add liquidity">Enter an amount</button>
+        </div>
+        <div class="box-sub"><a href="#/borrow/tac">Borrow TAC</a><span></span></div>
+      </div>
+
+      <!-- swap fees: any private pool -->
+      <div data-view="lp" data-role="lp" hidden>
+        <div data-where="eth">
+          <div class="box-head"><span class="box-t">Private pool, any token</span></div>
+          <div class="box-body">
+            <p class="box-hint">Back a private pool of tETH and any token. Everyone who swaps through it pays your fee, and nobody sees your position.</p>
+            <dl class="rows">
+              <div><dt>Token</dt><dd><button type="button" class="ab" data-role="lp-tok" data-pick="tac,usdt,usdc,cusd,cbtc,spx" data-pick-title="Pair tETH with" data-asset="usdt"></button></dd></div>
+              <div><dt>Fee <button type="button" class="qi" aria-label="About the fee" data-tip="Each pool has one fee, set by whoever starts it. 0.30% suits most tokens, 0.05% and 0.01% suit pairs that barely move, 1% suits the wild ones."></button></dt>
+                <dd><button type="button" class="rp" data-title="Fee" data-value="30" data-choices='[["30","0.30%","Most tokens"],["5","0.05%","Pairs that barely move"],["100","1%","Volatile tokens"],["1","0.01%","Near the same price"]]'><span class="rp-v">0.30%</span></button></dd></div>
+              <div><dt>Pay with</dt><dd><button type="button" class="rp" data-role="lp-with" data-title="Pay with" data-value="eth" data-choices='[["eth","ETH","Half buys the token, then both go in","eth"],["priv","Private tETH and the token","Both from your private balance","teth"]]'><span class="rp-v">ETH</span></button></dd></div>
+            </dl>
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">You put in</span><span class="src static" data-auto></span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount"><button type="button" class="ab static" data-role="lp-a" data-asset="eth" data-chain="Ethereum" tabindex="-1"></button></div>
+              <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="0.05">0.05</button><button type="button" data-fill="0.25">0.25</button><button type="button" data-fill="1">1</button></span><span class="fld-usd"></span></div>
+            </div>
+            <dl class="rows">
+              <div><dt>No pool yet? <button type="button" class="qi" aria-label="About starting a pool" data-tip="If no pool of this pair and fee exists, adding starts it at the market's price. Starting from private coins needs both sides."></button></dt><dd>Adding starts it</dd></div>
+              <div><dt>Lock</dt><dd>None</dd></div>
+            </dl>
+            <button type="button" class="btn go" data-out="Sign in to add liquidity" data-in="Review" data-review-title="Add as private LP" data-action="Add as private LP">Enter an amount</button>
+          </div>
+        </div>
+        <div data-where="btc" hidden>
+          <div class="box-head"><span class="box-t">tETH and TAC on Bitcoin</span></div>
+          <div class="box-body">
+            <p class="box-hint">The pool on Bitcoin where TAC and tETH swap. Its liquidity earns every swap's fee and TAC each day.</p>
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">You put in</span><span class="src static" data-auto></span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="TAC amount"><button type="button" class="ab static" data-asset="tac" data-chain="Bitcoin" tabindex="-1"></button></div>
+              <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="1000">1,000</button><button type="button" data-fill="10000">10,000</button></span><span class="fld-usd"></span></div>
+            </div>
+            <div class="fld">
+              <div class="fld-top"><span class="fld-l">And</span><span class="src static" data-auto></span></div>
+              <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="tETH amount"><button type="button" class="ab static" data-asset="teth" data-chain="Bitcoin" tabindex="-1"></button></div>
+              <div class="fld-bot"><span></span><span class="fld-usd"></span></div>
+            </div>
+            <dl class="rows">
+              <div><dt>TAC a day</dt><dd class="mute">Live on tacit.finance</dd></div>
+              <div><dt>Lock</dt><dd>None</dd></div>
+            </dl>
+            <button type="button" class="btn go" data-out="Sign in to add liquidity" data-in="Review" data-review-title="Review" data-action="Add to the Bitcoin pool">Enter an amount</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- stake -->
+      <div data-view="stake" data-role="stake" hidden>
+        <div class="box-head"><span class="box-t">Stake TAC</span><span class="seg" data-role="dir"><button type="button" data-v="in" aria-pressed="true">Stake</button><button type="button" data-v="out" aria-pressed="false">Unstake</button></span></div>
+        <div class="box-body">
+          <p class="box-hint">Every payment, shield and withdrawal on the Tacit chain leaves a fee in the pool, so each share is worth more over time.</p>
+          <div class="fld">
+            <div class="fld-top"><span class="fld-l" data-role="amt-l">You stake</span><span class="src static" data-auto></span></div>
+            <div class="fld-row"><input class="fld-amt" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount"><button type="button" class="ab static" data-asset="tac" data-chain="Tacit chain" tabindex="-1"></button></div>
+            <div class="fld-bot"><span class="fld-chips"><button type="button" data-fill="1000">1,000</button><button type="button" data-fill="10000">10,000</button><button type="button" data-fill="Max">Max</button></span><span class="fld-usd"></span></div>
+          </div>
+          <dl class="rows">
+            <div><dt>You earn <button type="button" class="qi" aria-label="About what staking earns" data-tip="Staking is shielding: your TAC is held as shares of one private pool. Fees land in the pool, so a share is worth more TAC each day. Nothing to claim."></button></dt><dd>Fees, added to your share</dd></div>
+            <div><dt>Lock</dt><dd>None</dd></div>
+            <div><dt>Cost <button type="button" class="qi" aria-label="About the cost" data-tip="Leaving the chain costs 0.1%, at least 0.002 TAC. Each send on the chain pays 0.002 TAC, shared by everyone staked."></button></dt><dd data-role="fee">A small margin to join</dd></div>
+          </dl>
+          <button type="button" class="btn go" data-out="Sign in to stake" data-in="Review stake" data-review-title="Review stake" data-action="Stake">Enter an amount</button>
+        </div>
+      </div>
+
+      <!-- providers -->
+      <div data-view="provide" data-role="provide" hidden>
+        <div class="box-head"><span class="box-t" data-role="title">Fast TAC bridges</span></div>
+        <div class="box-body">
+          <p class="box-hint" data-role="hint"></p>
+          <div data-svc="tac teth" class="er-svc">
+            <div class="fields-2">
+              <div class="fld sm"><div class="fld-top"><span class="fld-l">Your fee <button type="button" class="qi" aria-label="About your fee" data-tip="0 to 5%. Fees over 5% are flagged as high to the people bridging, so the lowest fee usually gets the bridge."></button></span><span>%</span></div><input class="fld-txt" inputmode="decimal" placeholder="0 to 5" aria-label="Your fee in percent"></div>
+              <div class="fld sm"><div class="fld-top"><span class="fld-l">Most per bridge</span><span data-role="cap-u">TAC</span></div><input class="fld-txt" inputmode="decimal" data-role="cap" placeholder="Up to 1,000" aria-label="Most per bridge"></div>
+            </div>
+            <dl class="rows">
+              <div><dt>You put in</dt><dd data-role="pv-in">TAC on Ethereum</dd></div>
+              <div><dt>Paid back</dt><dd>When the bridge lands, about 4 hours</dd></div>
+              <div><dt>If it fails <button type="button" class="qi" aria-label="About a failed bridge" data-tip="Each payment is locked against the person's Bitcoin side, so you never pay without their lock behind it. If their side never lands, the lock comes to you."></button></dt><dd>Their lock is yours</dd></div>
+            </dl>
+          </div>
+          <div data-svc="swap" class="er-svc" hidden>
+            <dl class="rows">
+              <div><dt>Most per swap <button type="button" class="qi" aria-label="About the swap size" data-tip="About 0.07 ETH covers swaps up to 0.001 BTC. Capacity can be tied up for about 16 hours. The smallest swap is 50,000 sats."></button></dt>
+                <dd><button type="button" class="rp" data-title="Most per swap" data-value="0.001" data-choices='[["0.001","0.001 BTC"],["0.005","0.005 BTC"],["0.025","0.025 BTC"]]'><span class="rp-v">0.001 BTC</span></button></dd></div>
+              <div><dt>You put in</dt><dd>ETH, and BTC for the other way</dd></div>
+              <div><dt>Quotes <button type="button" class="qi" aria-label="About quotes" data-tip="A quote more than 3% under the market price is blocked, so no one can be paid out badly."></button></dt><dd>At most 3% under market</dd></div>
+            </dl>
+          </div>
+          <dl class="rows">
+            <div><dt>While it runs <button type="button" class="qi" aria-label="About running" data-tip="Providing runs in your browser tab. Keep it open: in the background it takes nothing new after 30 seconds. You can stop any time; work under way finishes first."></button></dt><dd>Keep this tab open</dd></div>
+          </dl>
+          <button type="button" class="btn go" data-out="Sign in to provide" data-in="Start providing" data-review-title="Start providing" data-action="Start providing" data-note="You can stop any time. Bridges and swaps under way finish first.">Sign in to provide</button>
+        </div>
+        <div class="box-sub"><a href="#/bridge/providers">Providers now</a><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>

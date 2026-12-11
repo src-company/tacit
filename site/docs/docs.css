@@ -1,0 +1,234 @@
+/* Tacit docs, in the app's own look (Graphite). Builds on ../assets/tokens.css; the bar, links and
+   boxes follow ../assets/app.css. */
+
+:root {
+  --side-w: 260px;
+  --toc-w: 220px;
+  --read: 760px;
+  --code-bg: #17181B;
+  --code-ink: #E4E4E1;
+  --code-ink-2: #9A9BA1;
+  --code-ink-3: #86878D;
+  --code-line: rgba(228, 228, 225, .12);
+}
+html[data-theme="dark"] { --code-bg: #1A1B1F; --code-line: rgba(228, 228, 225, .09); }
+
+body { background: var(--paper); }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 10px 14px; border-radius: var(--r-sm); background: var(--ink); color: var(--paper); }
+.skip:focus { left: 8px; }
+
+/* ---------- top bar, as in the app ---------- */
+.dnav {
+  position: sticky; top: 0; z-index: 40; height: var(--nav-h);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.dnav-in { height: 100%; display: flex; align-items: center; gap: 20px; padding-inline: var(--gut); max-width: 1480px; margin-inline: auto; }
+.dnav-brand { display: flex; align-items: center; gap: 14px; flex: none; }
+.dnav .wordmark { font-size: 22px; }
+.dnav-docs { font-weight: 500; font-size: var(--t-15); color: var(--ink-2); padding-left: 14px; border-left: 1px solid var(--line); line-height: 22px; }
+.dnav-docs:hover { color: var(--ink); }
+.dsearch {
+  display: flex; align-items: center; gap: 10px; flex: 0 1 340px; min-width: 0; height: 40px; margin-left: 12px; padding: 0 8px 0 12px;
+  border-radius: 10px; background: var(--field);
+  color: var(--ink-3); font-size: var(--t-15); text-align: left; transition: box-shadow .2s var(--ease);
+}
+.dsearch:hover { box-shadow: inset 0 0 0 1px var(--line-3); }
+.dsearch span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsearch svg, .dsk-field svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; flex: none; }
+kbd {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px;
+  font: 500 12px/1 var(--mono); color: var(--ink-2); background: var(--raise); box-shadow: inset 0 0 0 1px var(--line);
+}
+.dnav-end { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
+.dnav-links { display: flex; gap: 2px; margin-right: 6px; font-size: var(--t-15); }
+.dnav-links a { height: 38px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 10px; font-weight: 500; color: var(--ink-2); transition: color .15s, background-color .15s; }
+.dnav-links a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.dtheme { height: 36px; padding: 0 10px; border-radius: var(--r-btn); font-size: var(--t-13); color: var(--ink); opacity: .72; transition: opacity .15s; }
+.dtheme:hover { opacity: 1; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
+.dmenu { display: none; height: 40px; padding: 0 12px; border-radius: 10px; font-size: var(--t-15); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); }
+.dmenu:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+
+/* ---------- shell ---------- */
+.dshell {
+  display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr) var(--toc-w);
+  gap: clamp(24px, 3.5vw, 56px); max-width: 1480px; margin-inline: auto; padding-inline: var(--gut);
+}
+.dside { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain; padding: 28px 8px 40px 0; scrollbar-width: thin; }
+.dside-g + .dside-g { margin-top: 26px; }
+.dside-g h2 { font-size: var(--t-13); font-weight: 400; color: var(--ink-3); letter-spacing: 0; margin: 0 0 8px 10px; }
+.dside-g a {
+  display: block; padding: 7px 10px; border-radius: 8px;
+  font-size: var(--t-15); line-height: 1.4; color: var(--ink-2); transition: color .15s, background-color .15s;
+}
+.dside-g a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.dside-g a[aria-current="page"] { color: var(--ink); font-weight: 500; background: var(--raise); }
+/* the app's links, in the sidebar when the bar has no room for them */
+.dside-app { display: none; margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+
+.dmain { min-width: 0; padding: 48px 0 96px; }
+.dart, .dpn, .dsrc { max-width: var(--read); }
+.dart:focus { outline: none; }
+
+/* ---------- right column ---------- */
+.dtoc { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); overflow-y: auto; padding: 52px 0 40px; scrollbar-width: thin; }
+.dtoc-h { font-size: var(--t-13); font-weight: 500; color: var(--ink); margin-bottom: 10px; }
+.dtoc ul { display: grid; gap: 2px; }
+.dtoc a { display: block; padding: 4px 0; font-size: var(--t-13); line-height: 1.4; color: var(--ink-3); transition: color .15s; }
+.dtoc a:hover { color: var(--ink); }
+.dtoc li.l3 a { padding-left: 12px; }
+.dtoc a.on { color: var(--ink); font-weight: 500; }
+.dtoc[data-empty] { visibility: hidden; }
+
+/* ---------- article ---------- */
+.dart { font-size: var(--t-17); line-height: 1.65; color: var(--ink); overflow-wrap: break-word; }
+.dart-head { margin-bottom: 36px; }
+.dart-head h1 { font-size: var(--t-48); line-height: 1.06; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+.dart-head p { margin-top: 14px; font-size: var(--t-21); line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+
+.dart h2 { font-size: var(--t-28); line-height: 1.18; font-weight: 600; letter-spacing: -0.025em; margin: 64px 0 16px; padding-top: 28px; border-top: 1px solid var(--line); text-wrap: balance; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.dart h3 { font-size: var(--t-21); line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; margin: 40px 0 10px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.dart h4 { font-size: var(--t-17); line-height: 1.4; font-weight: 600; margin: 28px 0 8px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+.dart-body > h2:first-child { margin-top: 8px; }
+.dart h2 a, .dart h3 a { color: inherit; }
+.dart p { margin: 0 0 18px; text-wrap: pretty; }
+.dart p, .dart li { color: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+.dart strong { font-weight: 600; color: var(--ink); }
+.dart em { font-style: normal; color: var(--ink); }
+.dart a {
+  color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+  text-decoration-color: color-mix(in srgb, var(--signal) 75%, transparent); transition: text-decoration-color .15s;
+}
+.dart a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 2px; }
+.dart hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.dart img { max-width: 100%; height: auto; border-radius: var(--r-box); }
+
+/* lists: a short rule as the marker, never a round bullet */
+.dart ul, .dart ol { margin: 0 0 18px; padding-left: 26px; }
+.dart ul > li { position: relative; }
+.dart ul > li::before { content: ""; position: absolute; left: -20px; top: .83em; width: 9px; height: 1.5px; background: var(--ink-3); }
+.dart ol { list-style: decimal; }
+.dart ol > li::marker { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.dart li { margin: 6px 0; }
+.dart li > p { margin-bottom: 8px; }
+.dart li > ul, .dart li > ol { margin: 6px 0 0; }
+
+/* quotes: indented, quieter, no coloured bar */
+.dart blockquote { margin: 0 0 18px; padding: 2px 0 2px 24px; color: var(--ink-2); }
+.dart blockquote p { color: var(--ink-2); }
+
+/* inline code */
+.dart :not(pre) > code {
+  font-family: var(--mono); font-size: .84em; letter-spacing: 0; padding: .12em .38em; border-radius: 4px;
+  background: color-mix(in srgb, var(--tint) 11%, var(--surface)); color: var(--ink); overflow-wrap: anywhere;
+}
+.dart a > code { background: color-mix(in srgb, var(--signal) 12%, var(--surface)); }
+
+/* code blocks */
+.code { position: relative; margin: 0 0 22px; border-radius: 14px; background: var(--code-bg); color: var(--code-ink); box-shadow: 0 0 0 1px var(--line); }
+.code pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 400 13.5px/1.6 var(--mono), 'Cascadia Mono', 'DejaVu Sans Mono', monospace; letter-spacing: 0; tab-size: 2; scrollbar-width: thin; scrollbar-color: var(--code-line) transparent; }
+.code pre code { font: inherit; white-space: pre; }
+.code-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 38px; padding: 0 10px 0 20px; border-bottom: 1px solid var(--code-line); font-size: var(--t-13); color: var(--code-ink-3); }
+.code-copy { height: 26px; padding: 0 10px; border-radius: 8px; font-size: var(--t-13); font-weight: 500; color: var(--code-ink-2); transition: color .15s, background-color .15s; }
+.code-copy:hover { background: rgba(228, 228, 225, .08); color: var(--code-ink); }
+.code-copy.done { color: var(--signal); }
+
+/* tables */
+.tbl { margin: 0 0 24px; overflow-x: auto; scrollbar-width: thin; }
+.tbl table { width: 100%; border-collapse: collapse; font-size: var(--t-15); line-height: 1.5; }
+.tbl th { text-align: left; font-weight: 600; color: var(--ink); padding: 10px 16px 10px 0; border-bottom: 1px solid var(--ink-3); vertical-align: bottom; }
+.tbl td { min-width: 9ch; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: color-mix(in srgb, var(--ink) 86%, var(--paper)); }
+.tbl th:last-child, .tbl td:last-child { padding-right: 0; }
+.tbl td code, .tbl th code { overflow-wrap: anywhere; word-break: break-all; }
+
+/* home: starting points, a list in an app box */
+.starts {
+  display: grid; gap: 2px; margin: 0 0 56px; padding: 8px;
+  background: linear-gradient(var(--card-top) 0, var(--white) 140px); border-radius: 20px;
+  box-shadow: 0 0 0 1px var(--line), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.dart .starts a {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 24px;
+  padding: 14px 14px; border-radius: 12px;
+  text-decoration: none; transition: background-color .15s;
+}
+.dart .starts a:hover { background: var(--field); }
+.starts b { font-size: var(--t-17); font-weight: 600; color: var(--ink); }
+.starts span { grid-column: 1; font-size: var(--t-15); color: var(--ink-2); }
+.starts i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: var(--t-13); color: var(--ink-3); }
+.starts a:hover i { color: var(--ink); }
+
+/* previous and next */
+.dpn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); }
+.dpn a { display: grid; gap: 4px; padding: 4px 0; }
+.dpn a:last-child:not(:first-child), .dpn .next { text-align: right; grid-column: 2; }
+.dpn small { font-size: var(--t-13); color: var(--ink-3); }
+.dpn b { font-size: var(--t-21); font-weight: 600; letter-spacing: -0.015em; color: var(--ink); transition: color .15s; }
+.dpn a:hover b { color: var(--signal-2); }
+.dsrc { margin-top: 28px; font-size: var(--t-13); color: var(--ink-3); }
+.dsrc a { color: var(--ink-2); text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--line); }
+.dsrc a:hover { color: var(--ink); }
+
+/* ---------- search ---------- */
+.dsk { position: fixed; inset: 0; z-index: 80; display: grid; justify-items: center; align-items: start; padding: 12vh var(--gut) 24px; background: color-mix(in srgb, var(--night) 45%, transparent); }
+.dsk[hidden] { display: none; }
+.dsk-panel {
+  width: min(640px, 100%); max-height: 70vh; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 20px; background: linear-gradient(var(--card-top) 0, var(--white) 140px);
+  box-shadow: 0 0 0 1px var(--line), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.dsk-field { display: flex; align-items: center; gap: 12px; margin: 10px 10px 4px; padding: 0 8px 0 14px; height: 52px; border-radius: 14px; background: var(--field); color: var(--ink-3); }
+.dsk-field input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; outline: none; font-size: var(--t-17); color: var(--ink); }
+.dsk-field input::-webkit-search-cancel-button { display: none; }
+.dsk-x { height: 32px; padding: 0 12px; border-radius: 8px; font-size: var(--t-13); font-weight: 500; color: var(--ink-2); background: var(--raise); }
+.dsk-x:hover { color: var(--ink); }
+.dsk-res { overflow-y: auto; padding: 6px 10px; }
+.dsk-res:empty { display: none; }
+.dsk-res a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; }
+.dsk-res a b { font-size: var(--t-15); font-weight: 500; color: var(--ink); }
+.dsk-res a span { font-size: var(--t-13); color: var(--ink-3); }
+.dsk-res a[aria-selected="true"] { background: var(--field); }
+.dsk-res a[aria-selected="true"] b { font-weight: 600; }
+.dsk-none { padding: 18px 12px; font-size: var(--t-15); color: var(--ink-2); }
+.dsk-tip { padding: 10px 18px; border-top: 1px solid var(--line); font-size: var(--t-13); color: var(--ink-3); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .dshell { grid-template-columns: var(--side-w) minmax(0, 1fr); }
+  .dtoc { display: none; }
+}
+@media (max-width: 1099px) {
+  .dnav-links { display: none; }
+  .dside-app { display: block; }
+}
+@media (max-width: 900px) {
+  .dsearch { margin-left: auto; flex: 0 1 260px; }
+  .dnav-end { margin-left: 0; }
+  .dmenu { display: inline-flex; align-items: center; }
+  .dshell { grid-template-columns: minmax(0, 1fr); }
+  .dside {
+    position: fixed; z-index: 60; top: var(--nav-h); left: 0; bottom: 0; height: auto; width: min(320px, 86vw);
+    padding: 20px 16px 40px; background: var(--paper); border-right: 1px solid var(--line);
+    transform: translateX(-102%); transition: transform .28s var(--ease); visibility: hidden;
+  }
+  .dside.open { transform: none; visibility: visible; }
+  .dscrim { position: fixed; inset: var(--nav-h) 0 0; z-index: 55; background: color-mix(in srgb, var(--night) 32%, transparent); }
+  .dscrim[hidden] { display: none; }
+  .dmain { padding-top: 32px; }
+}
+@media (max-width: 560px) {
+  .dnav-in { gap: 10px; }
+  .dnav-docs { display: none; }
+  .dsearch { flex: 0 0 40px; width: 40px; padding: 0; justify-content: center; margin-left: auto; }
+  .dsearch span, .dsearch kbd { display: none; }
+  .dtheme { padding: 0 8px; }
+  .dart h2 { margin-top: 48px; }
+  .dpn { grid-template-columns: 1fr; }
+  .dpn a:last-child:not(:first-child), .dpn .next { grid-column: 1; text-align: left; }
+  .code pre { padding: 16px; font-size: 12.5px; }
+  .starts i { display: none; }
+}
+@media print {
+  .dnav, .dside, .dtoc, .dpn, .dsk { display: none !important; }
+  .dshell { display: block; }
+}

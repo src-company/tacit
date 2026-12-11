@@ -1,0 +1,32 @@
+/* Assets, as a row of four tiles (two by two, then one column, on narrower screens): the coin struck in characters at
+   the top, then its name and line, two facts and the way in. The tiles share their rows (subgrid), so names, facts and
+   links line up across the row. */
+#assets > .v {
+  .ast-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .ast-tile {
+    grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0;
+    padding: 8px 8px 22px; border-radius: var(--z-r);
+    background: linear-gradient(var(--card-top) 0, var(--white) 160px); box-shadow: 0 0 0 1px var(--line);
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .ast-art { position: relative; aspect-ratio: 16 / 11; border-radius: 14px; background: var(--field); overflow: hidden; }
+  .ast-text { display: contents; }
+  .ast-tile .h4 { padding: 22px 14px 18px; font-weight: 500; color: var(--ink-2); text-wrap: balance; }
+  .ast-sym { display: block; font: 500 var(--t-15)/1.4 var(--mono); color: var(--ink); letter-spacing: 0; margin-bottom: 8px; }
+  .ast-rows { margin: 0 14px; border-top: 1px solid var(--line); align-self: start; }
+  .ast-rows > div { min-height: 40px; margin-inline: -8px; padding-inline: 8px; border-bottom: 1px solid var(--line-2); transition: background-color .15s var(--ease); }
+  .ast-rows dt { color: var(--ink-2); }
+  .ast-tile .fr-link { justify-self: start; align-self: end; margin: 20px 14px 0; color: var(--ink); }
+  /* hover: the tile lifts 2px, its line one step brighter, the struck coin a touch lighter, the link fully underlined */
+  .ast-art .fr-cv { transition: filter .25s var(--ease); }
+  .ast-tile:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line-3); }
+  .ast-tile:hover .fr-cv { filter: brightness(1.2); }
+  .ast-tile:hover .fr-link { text-decoration-color: currentColor; }
+  .ast-rows > div:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .ast-tile, .ast-tile:hover { transform: none; } }
+  @media (max-width: 1100px) { .ast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) {
+    .ast-grid { grid-template-columns: minmax(0, 1fr); }
+    .ast-art { aspect-ratio: auto; height: 160px; }
+  }
+}

@@ -1,0 +1,536 @@
+/* ---- kit-panel ---- */
+/* Panel kit, used by Hero, Privacy, Read the papers and Footer: a centred, panel-led layout. Inset panels on the 1160 grid alternate with open, centred
+   headers; panels sit close together, open headers breathe. Everything else is the app's own: Graphite surfaces, the box,
+   fields, rows, buttons, type, and art drawn in characters. */
+.v[data-kit="panel"] {
+  --pn-r: 20px;
+  --pn-gap: 20px;
+  --pn-open: clamp(80px, 9vw, 128px);
+
+  /* a large panel: the app's box, lit from the top, at page scale */
+  .pn-panel {
+    position: relative; overflow: hidden; isolation: isolate;
+    border-radius: var(--pn-r); color: var(--ink); --surface: var(--white);
+    background: linear-gradient(var(--card-top) 0, var(--white) 340px);
+    box-shadow: 0 0 0 1px var(--line), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+  /* an island in the dark set, on either theme: the app's own dark tokens */
+  .pn-night {
+    --paper: #131417; --white: #1A1B1F; --field: #232428; --raise: #2A2B31; --card-top: #2A2B2F;
+    --ink: #E4E4E1; --ink-2: #9A9BA1; --ink-3: #86878D;
+    --line: rgba(228, 228, 225, .09); --line-2: rgba(228, 228, 225, .06); --line-3: rgba(228, 228, 225, .22);
+    --tint: #7C7D85; --surface: #0F1013;
+    --float: 0 0 0 1px rgba(228, 228, 225, .04), 0 40px 90px -50px #000;
+    background: #0F1013; color: var(--ink); color-scheme: dark;
+  }
+  .pn-panel.pn-night { background: #0F1013; box-shadow: 0 0 0 1px var(--line), 0 40px 90px -60px rgb(0 0 0 / .8); }
+
+  /* word values in rows: no tabular figures, so a comma keeps its own width */
+  .rows dd:not(.n) { font-variant-numeric: normal; }
+
+  /* an open, centred header */
+  .pn-head { display: grid; justify-items: center; text-align: center; gap: 18px; max-width: 60rem; margin: 0 auto clamp(40px, 5vw, 56px); }
+  .pn-head .h2 { text-wrap: balance; }
+  .pn-head .lead { max-width: 42rem; text-wrap: balance; }
+
+  /* art zones: a canvas of characters, never under text */
+  .pn-art { position: relative; overflow: hidden; }
+  .pn-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+}
+
+/* big screens: the layout grows with the window, as the app does */
+@media (min-width: 1800px) { .v[data-kit="panel"] > .pn-z { zoom: 1.18; } }
+@media (min-width: 2200px) { .v[data-kit="panel"] > .pn-z { zoom: 1.36; } }
+@media (min-width: 2800px) { .v[data-kit="panel"] > .pn-z { zoom: 1.62; } }
+
+/* ---- kit-frame ---- */
+/* Frame kit, used by the Assets section: content on the page ground in a wide centred container, opened by a centred
+   header. Everything else is the app's: Graphite surfaces, rows, art in characters. */
+.v[data-kit="frame"] {
+  --z-gap: clamp(10px, 2.2vw, 32px);
+  --z-wl: 1392px;
+  --z-r: 20px;
+
+  /* a plain section: content on the page ground in a centred container */
+  .fr-plain { width: 100%; max-width: calc(var(--z-wl) + 2 * var(--z-gap)); margin-inline: auto; padding: clamp(56px, 7vw, 112px) var(--z-gap); }
+
+  /* the centred section header: title, then one paragraph */
+  .fr-sh { display: grid; justify-items: center; gap: 18px; max-width: 55rem; margin: 0 auto clamp(36px, 4.4vw, 56px); text-align: center; }
+  .fr-sh .h2 { max-width: 100%; }
+  .fr-sh .lead { max-width: 44rem; }
+
+  .fr-link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; text-decoration-color: color-mix(in srgb, currentColor 38%, transparent); transition: text-decoration-color .2s var(--ease), color .2s var(--ease); }
+  .fr-link:hover { text-decoration-color: currentColor; }
+  .fr-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+}
+@media (min-width: 1800px) { .v[data-kit="frame"] { --z-wl: 1600px; } }
+@media (min-width: 2200px) { .v[data-kit="frame"] { --z-wl: 1880px; } }
+/* words in a value column keep their own spacing; only figures are tabular */
+.v[data-kit="frame"] .rows dd:not(.n) { font-variant-numeric: normal; }
+
+/* ---- hero ---- */
+/* Hero: the section fills the first screen and centres one panel between the nav and the bottom edge. The panel is
+   about three quarters of the screen tall: the copy, then the art under it. kit-panel.css zooms the layout on big
+   screens; --hero-z mirrors that zoom so the panel keeps the same share of the screen. */
+#hero > .v {
+  --hero-z: 1;
+  --hero-gap: clamp(12px, 1.4vw, 20px);
+  padding: calc(var(--nav-h) + var(--hero-gap)) 0 var(--hero-gap);
+  min-height: 100svh;
+  display: grid; align-content: center;
+
+  .hero-panel {
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    height: calc(74svh / var(--hero-z));
+    min-height: 470px;
+    transition: box-shadow .2s var(--ease);
+  }
+  .hero-copy {
+    display: grid; justify-items: center; text-align: center;
+    gap: clamp(16px, calc(2.4svh / var(--hero-z)), 26px);
+    padding: clamp(36px, calc(8.6svh / var(--hero-z)), 104px) var(--gut) clamp(16px, calc(3svh / var(--hero-z)), 36px);
+  }
+  .hero-t {
+    font-size: min(var(--t-88), calc(10.4svh / var(--hero-z)));
+    line-height: .98; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; max-width: 11.5em;
+  }
+  .hero-lead { max-width: 40rem; text-wrap: balance; }
+  .ctas { margin-top: clamp(4px, calc(1.2svh / var(--hero-z)), 12px); }
+  .hero-art { min-height: 130px; }
+
+  /* hover: the panel's line one step brighter, the art a touch lighter; no movement on a panel this large */
+  .hero-art canvas { transition: filter .25s var(--ease); }
+  .hero-panel:hover { box-shadow: 0 0 0 1px var(--line-3), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent); }
+  .hero-panel:hover .hero-art canvas { filter: brightness(1.18); }
+
+  @media (min-width: 1800px) { --hero-z: 1.18; }
+  @media (min-width: 2200px) { --hero-z: 1.36; }
+  @media (min-width: 2800px) { --hero-z: 1.62; }
+
+  @media (max-width: 640px) {
+    .hero-panel { height: auto; min-height: 0; grid-template-rows: auto clamp(190px, 26svh, 240px); }
+    .hero-copy { padding-top: 44px; gap: 18px; }
+    .hero-t { font-size: clamp(38px, 11.4vw, 46px); line-height: 1; }
+    .ctas .btn { flex: 1 1 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero > .v .hero-panel, #hero > .v .hero-art canvas { transition: none; }
+}
+
+/* ---- actions ---- */
+/* What you can do: six tiles in the app's box style. The name and its line sit top left at reading size; the action's own
+   glyph is drawn large in the tile's lower right, faded into the card colour. Three by two on desktop, two by three on
+   tablets, one column on phones. Hover: the tile lifts 2px, the glyph brightens a little, the name underlines. */
+#actions > .v {
+  padding-block: var(--sec);
+  /* the six tiles span exactly the width of the hero panel (1160px, zoomed like it on large screens) */
+  --act-z: 1;
+  @media (min-width: 1800px) { --act-z: 1.18; }
+  @media (min-width: 2200px) { --act-z: 1.36; }
+  @media (min-width: 2800px) { --act-z: 1.62; }
+
+  .act { display: grid; justify-items: center; gap: clamp(44px, 5vw, 76px); max-width: calc(1160px * var(--act-z) + var(--gut) * 2); }
+  .act-head { display: grid; gap: 18px; justify-items: center; text-align: center; }
+  .act-head .h2, .act-head .lead { text-wrap: balance; }
+  .act-grid {
+    width: 100%; max-width: calc(1160px * var(--act-z));
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  }
+  .act-grid > li { display: grid; }
+  .act-t {
+    display: grid; align-content: start; gap: 10px;
+    min-height: 208px; padding: 26px 26px 24px; overflow: hidden; isolation: isolate;
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .act-n {
+    font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+    text-decoration-color: transparent; transition: text-decoration-color .25s var(--ease);
+  }
+  .act-l { max-width: 21ch; font-size: 15px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+
+  /* the big faded glyph: lower right, partly cropped by the tile edge, never under the text */
+  .act-g {
+    position: absolute; z-index: -1; right: -6%; bottom: -12%;
+    width: 68%; aspect-ratio: 1; max-width: 220px;
+    color: color-mix(in srgb, var(--ink) 9%, transparent);
+    transition: color .35s var(--ease), transform .5s var(--ease);
+  }
+  .act-g svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .act-g svg * { vector-effect: non-scaling-stroke; }
+
+  .act-t:hover, .act-t:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px var(--line-3), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent);
+    .act-g { color: color-mix(in srgb, var(--ink) 17%, transparent); transform: rotate(-4deg); }
+    .act-n { text-decoration-color: currentColor; }
+  }
+  .act-t:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+  @media (min-width: 1800px) {
+    .act-t { min-height: calc(208px * var(--act-z)); padding: calc(26px * var(--act-z)); }
+    .act-n { font-size: calc(22px * var(--act-z)); }
+    .act-l { font-size: calc(15px * var(--act-z)); }
+    .act-g { max-width: calc(200px * var(--act-z)); }
+  }
+  @media (max-width: 980px) {
+    .act-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .act-t { min-height: 196px; padding: 24px; }
+  }
+  @media (max-width: 560px) {
+    .act-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .act-t { min-height: 156px; padding: 24px 24px 22px; gap: 8px; }
+    .act-n { font-size: 21px; }
+    .act-l { max-width: 24ch; }
+    .act-g { width: auto; height: 118%; right: -4%; bottom: -26%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .act-t, .act-g { transition: none; }
+    .act-t:hover, .act-t:focus-visible { transform: none; .act-g { transform: none; } }
+  }
+}
+
+/* ---- privacy ---- */
+/* Two cards side by side, built the same way so they read as a pair: a title, then three rows. Hidden: the values are
+   seals. Public: the values are in clear, on the app's dark set. Nothing else. */
+#privacy > .v {
+  --priv-pad: clamp(28px, 3.4vw, 48px);
+  padding: var(--pn-open) 0 clamp(40px, 5vw, 72px);
+
+  .pn-head { margin-bottom: clamp(56px, 6vw, 88px); }
+  .priv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pn-gap); max-width: 64rem; margin: 0 auto; }
+  .priv-card { display: grid; align-content: start; gap: clamp(28px, 3vw, 40px); padding: var(--priv-pad); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+
+  .priv-rows { padding: 0; border-top: 1px solid var(--line); }
+  .priv-rows > div { min-height: 56px; margin-inline: -12px; padding-inline: 12px; border-bottom: 1px solid var(--line); font-size: var(--t-15); gap: 20px; transition: background-color .15s var(--ease); }
+  .priv-rows > div:last-child { border-bottom: 0; }
+  .priv-rows dt { color: var(--ink); }
+  .priv-rows dd { color: var(--ink-2); flex: none; }
+  .priv-rows .seal { --seal-fs: 15px; height: 20px; border-radius: 4px; --s-tint: color-mix(in srgb, var(--tint) 70%, var(--ink)); }
+
+  .priv-pub { box-shadow: 0 0 0 1px var(--line-3), 0 40px 90px -60px rgb(0 0 0 / .8); }
+
+  /* hover: the card lifts 2px and its line goes one step brighter; a row takes the next surface step */
+  .priv-card:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line-3), var(--float); }
+  .priv-pub:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent), 0 40px 90px -60px rgb(0 0 0 / .8); }
+  .priv-rows > div:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+
+  @media (max-width: 760px) {
+    .priv-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .priv-rows > div { font-size: var(--t-13); gap: 14px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #privacy > .v .priv-card { transition: box-shadow .2s; }
+  #privacy > .v .priv-card:hover { transform: none; }
+}
+
+/* ---- assets ---- */
+/* Assets, as a row of four tiles (two by two, then one column, on narrower screens): the coin struck in characters at
+   the top, then its name and line, two facts and the way in. The tiles share their rows (subgrid), so names, facts and
+   links line up across the row. */
+#assets > .v {
+  .ast-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .ast-tile {
+    grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0;
+    padding: 8px 8px 22px; border-radius: var(--z-r);
+    background: linear-gradient(var(--card-top) 0, var(--white) 160px); box-shadow: 0 0 0 1px var(--line);
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+  .ast-art { position: relative; aspect-ratio: 16 / 11; border-radius: 14px; background: var(--field); overflow: hidden; }
+  .ast-text { display: contents; }
+  .ast-tile .h4 { padding: 22px 14px 18px; font-weight: 500; color: var(--ink-2); text-wrap: balance; }
+  .ast-sym { display: block; font: 500 var(--t-15)/1.4 var(--mono); color: var(--ink); letter-spacing: 0; margin-bottom: 8px; }
+  .ast-rows { margin: 0 14px; border-top: 1px solid var(--line); align-self: start; }
+  .ast-rows > div { min-height: 40px; margin-inline: -8px; padding-inline: 8px; border-bottom: 1px solid var(--line-2); transition: background-color .15s var(--ease); }
+  .ast-rows dt { color: var(--ink-2); }
+  .ast-tile .fr-link { justify-self: start; align-self: end; margin: 20px 14px 0; color: var(--ink); }
+  /* hover: the tile lifts 2px, its line one step brighter, the struck coin a touch lighter, the link fully underlined */
+  .ast-art .fr-cv { transition: filter .25s var(--ease); }
+  .ast-tile:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line-3); }
+  .ast-tile:hover .fr-cv { filter: brightness(1.2); }
+  .ast-tile:hover .fr-link { text-decoration-color: currentColor; }
+  .ast-rows > div:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .ast-tile, .ast-tile:hover { transform: none; } }
+  @media (max-width: 1100px) { .ast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) {
+    .ast-grid { grid-template-columns: minmax(0, 1fr); }
+    .ast-art { aspect-ratio: auto; height: 160px; }
+  }
+}
+
+/* ---- how ---- */
+/* How it works: a centred header (title, then one sentence under it), then the bridge as four small boxes in a
+   row: Bitcoin, Proof, Ethereum, Back. Hairlines join the boxes. A slow loop shows the mechanism, one orange mark at a
+   time: the 24 confirmations fill, the mark runs to Proof whose bytes settle and whose "Signers: None" row lights, then
+   on to Ethereum where the sealed note appears and the check ticks in, then home along the Back card's own line. */
+#how > .v {
+  --how-gap: clamp(36px, 3.6vw, 64px);
+  padding-block: var(--sec);
+
+  .how-head { display: grid; justify-items: center; gap: 18px; text-align: center; margin-bottom: clamp(56px, 7vw, 104px); }
+  .how-head .h2 { text-wrap: balance; }
+  .how-head .lead { max-width: 42rem; font-size: var(--t-17); line-height: 1.5; text-wrap: balance; }
+
+  .how-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--how-gap); }
+  .how-step { display: grid; grid-template-rows: auto auto auto; align-content: start; gap: 16px; min-width: 0; }
+  .how-n { display: flex; align-items: center; gap: 9px; padding: 0 2px; font: 600 var(--t-17)/1.2 var(--sans); letter-spacing: -0.015em; }
+  .how-n img, .how-n svg { flex: none; width: 18px; height: 18px; color: var(--ink-2); }
+  .how-p { padding: 0 2px; font-size: var(--t-15); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; max-width: 17rem; }
+
+  .how-bw { position: relative; }
+  .how-box {
+    display: grid; align-content: space-between; gap: 10px; height: 100%; min-height: 176px; padding: 12px; border-radius: 16px;
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  /* hover: the box lifts 2px and its line goes one step brighter */
+  @media (hover: hover) {
+    .how-step:hover .how-box {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 17%, transparent), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent);
+    }
+  }
+
+  .how-fld { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; }
+  .how-seal { --w: 100%; --seal-fs: 15px; height: 20px; border-radius: 4px; max-width: 8rem; transition: opacity 1s var(--ease); }
+  .how-seal::before { transform: translate(var(--how-x, 0ch), -50%); }
+  .how-eth .how-seal { opacity: var(--how-o, 1); }
+  .how-ab { height: 28px; padding: 0 9px 0 4px; gap: 6px; border-radius: 9px; font-size: 12.5px; }
+  .how-ab .tk { width: 20px; height: 20px; }
+  .how-ab b { font-size: 12.5px; }
+
+  .how-rows { padding: 0 2px; }
+  .how-rows > div { min-height: 26px; margin-inline: -6px; padding-inline: 6px; border-radius: 7px; font-size: 12.5px; transition: background-color .9s var(--ease); }
+  .how-rows dt, .how-rows dd { transition: color .9s var(--ease); }
+  .how-rows dd:not(.n) { font-variant-numeric: normal; }
+  .how-rows > div.lit { background: var(--raise); }
+  .how-rows > div.lit dt { color: var(--ink); }
+
+  /* the check before "Checked", drawn in once the proof arrives */
+  .how-ok { width: 12px; height: 12px; color: var(--ink-2); }
+  .how-ok path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: var(--how-ck, 0); opacity: calc(1 - var(--how-ck, 0)); transition: stroke-dashoffset .8s var(--ease), opacity .3s var(--ease); }
+
+  /* 24 confirmations, one stroke each */
+  .how-conf { display: flex; justify-content: space-between; height: 24px; padding: 6px 10px; border-radius: 8px; background: var(--field); }
+  .how-conf i { display: block; width: 2px; border-radius: 1px; background: var(--line-3); transition: background-color .5s var(--ease); }
+  .how-conf i.on { background: var(--ink-2); }
+
+  /* the proof: a small block of its bytes, printed in the seal's characters; faint until they settle */
+  .how-proof { height: 62px; padding: 8px 10px; border-radius: 10px; background: var(--field); overflow: hidden; }
+  .how-bytes { --w: 100%; --seal-fs: 11px; display: block; height: 100%; border-radius: 3px; background: none; }
+  .how-bytes::before { transform: translateX(var(--how-x, 0ch)); opacity: var(--how-o, 1); transition: opacity .9s var(--ease); }
+
+  /* the way home */
+  .how-way { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; height: 62px; padding: 0 4px; }
+  .how-chain { display: inline-flex; align-items: center; gap: 7px; font: 500 var(--t-13)/1 var(--sans); }
+  .how-chain img { width: 16px; height: 16px; }
+  .how-line { position: relative; height: 1px; background: var(--line-3); }
+
+  /* the hairline to the next box, across the gap */
+  .how-link { position: absolute; left: 100%; top: 50%; width: var(--how-gap); height: 1px; background: var(--line-3); }
+  .how-mark { position: absolute; left: 0; top: -1px; width: 22px; height: 3px; border-radius: 2px; background: var(--signal); opacity: 0; will-change: transform; }
+  .how-line .how-mark { width: 18px; }
+
+  @media (min-width: 1800px) { .how { zoom: 1.16; } }
+  @media (min-width: 2200px) { .how { zoom: 1.34; } }
+
+  /* narrow: the boxes stack, the hairlines run down between them */
+  @media (max-width: 1100px) {
+    --how-gap: 56px;
+    .how-head { gap: 16px; }
+    .how-head .lead { max-width: 30rem; }
+    .how-flow { grid-template-columns: minmax(0, 1fr); max-width: 400px; margin: 0 auto; row-gap: var(--how-gap); }
+    .how-step { gap: 10px; }
+    .how-p { order: 1; max-width: none; margin-bottom: 6px; }
+    .how-bw { order: 2; }
+    .how-box { min-height: 0; }
+    .how-link { left: 11px; top: calc(100% - 1px); width: 1px; height: var(--how-gap); }
+    .how-link .how-mark { left: -1px; top: 0; width: 3px; height: 22px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #how > .v {
+    .how-conf i, .how-box, .how-seal, .how-bytes::before, .how-rows > div, .how-ok path { transition: none; }
+    .how-step:hover .how-box { transform: none; }
+  }
+}
+
+/* ---- verify ---- */
+/* Verify: two contract cards side by side, as the app would show them: the ConfidentialPool and the TAC token. Each
+   has its name and network, a printed seal (a guilloché rosette and a ticked rim around the orange t) that turns very
+   slowly, the address with Copy and Etherscan, and three plain facts. Rows, Copy and Etherscan answer the pointer
+   quietly. */
+#verify > .v {
+  .ver { width: 100%; padding: var(--sec) var(--gut, 20px); }
+  .ver-head { display: grid; justify-items: center; gap: 18px; max-width: 46rem; margin: 0 auto clamp(48px, 5.4vw, 80px); text-align: center; }
+  .ver-head .h2, .ver-head .lead { text-wrap: balance; }
+
+  .ver-pair {
+    width: 100%; max-width: 1000px; margin-inline: auto;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start;
+  }
+  .ver-card { min-width: 0; padding: 28px 28px 14px; }
+  .ver-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .ver-name { min-width: 0; display: grid; gap: 4px; }
+  .ver-t { font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; }
+  .ver-net { font-size: var(--t-15); color: var(--ink-3); }
+
+  /* the seal */
+  .ver-seal { flex: none; width: 84px; height: 84px; margin: -6px -4px -6px 0; overflow: visible; }
+  .ver-seal * { fill: none; vector-effect: non-scaling-stroke; }
+  .ver-o { stroke: var(--line-3); stroke-width: 1; }
+  .ver-o2 { stroke: var(--line); }
+  .ver-tk { stroke: color-mix(in srgb, var(--ink-3) 70%, transparent); stroke-width: .8; }
+  .ver-rose { transform-origin: 0 0; transform-box: view-box; }
+  .ver-r1 { stroke: color-mix(in srgb, var(--ink-3) 60%, transparent); stroke-width: .5; }
+  .ver-r2 { stroke: color-mix(in srgb, var(--ink-2) 55%, transparent); stroke-width: .5; }
+  .ver-hole { fill: var(--card-top); stroke: var(--line-3); stroke-width: 1; }
+  .ver-tt path { stroke: var(--signal); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ver-tt path + path { stroke-width: 1.4; }
+  .ver-seal-b .ver-rose { transform: rotate(7.5deg); }
+  &.ver-on .ver-rose { animation: ver-turn 160s linear infinite; }
+  &.ver-on .ver-seal-b .ver-rose { animation-direction: reverse; }
+
+  /* address */
+  .ver-addr { display: grid; gap: 12px; margin-top: 24px; padding: 18px 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ver-hex { font: 400 13px/1.5 var(--mono); letter-spacing: -0.01em; color: var(--ink); overflow-wrap: anywhere; }
+  .ver-acts { display: flex; gap: 8px; }
+  .ver-a {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px;
+    font: 500 var(--t-13)/1 var(--sans); color: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: color .15s, background-color .15s, box-shadow .15s;
+  }
+  .ver-a:hover, .ver-a:focus-visible { color: var(--ink); background: var(--field); box-shadow: inset 0 0 0 1px var(--line-3); }
+  .ver-a:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .ver-a[data-done] { color: var(--signal); }
+
+  /* facts */
+  .ver-rows { padding: 6px 0 0; margin-inline: -10px; }
+  .ver-rows > div { position: relative; min-height: 46px; padding-inline: 10px; border-radius: 10px; font-size: var(--t-15); transition: background-color .15s; }
+  .ver-rows > div + div::before { content: ""; position: absolute; left: 10px; right: 10px; top: 0; height: 1px; background: var(--line); transition: opacity .15s; }
+  .ver-rows > div:hover { background: var(--field); }
+  .ver-rows > div:hover::before, .ver-rows > div:hover + div::before { opacity: 0; }
+  .ver-rows dd { color: var(--ink); font-weight: 500; }
+  .ver-rows dd.n { font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: -0.01em; }
+
+  @media (min-width: 2200px) {
+    .ver-pair { max-width: 1160px; gap: 24px; }
+    .ver-card { padding: 32px 32px 16px; }
+    .ver-hex { font-size: 14px; }
+  }
+  @media (max-width: 860px) {
+    .ver-pair { grid-template-columns: minmax(0, 1fr); max-width: 520px; gap: 16px; }
+  }
+  @media (max-width: 420px) {
+    .ver-card { padding: 22px 20px 10px; }
+    .ver-t { font-size: 22px; }
+    .ver-seal { width: 64px; height: 64px; }
+    .ver-hex { font-size: 11.5px; letter-spacing: -0.02em; }
+  }
+  @media (prefers-reduced-motion: reduce) { &.ver-on .ver-rose { animation: none; } }
+}
+@keyframes ver-turn { to { transform: rotate(360deg); } }
+
+/* ---- build ---- */
+/* Read the papers: the four papers as light printed sheets in one row on the page ground, two by two on narrow screens.
+   Each sheet is a typeset first page (the mark, a title, one line, then grey bars for text), A4 upright,
+   in the app's light Graphite whatever the page theme. Only hover moves: the sheet lifts a little. */
+#build > .v {
+  padding: var(--pn-open) 0 clamp(56px, 7vw, 104px);
+
+  .pn-head { margin-bottom: clamp(56px, 6vw, 88px); }
+  .papers-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); max-width: 1120px; margin-inline: auto; }
+  .papers-doc { display: block; border-radius: 3px; container-type: inline-size; }
+
+  .papers-sheet {
+    --s-ink: #17181B; --s-ink-2: #5C5D62; --s-bar: rgba(23, 24, 27, .11); --s-bar-2: rgba(23, 24, 27, .22); --s-line: rgba(23, 24, 27, .10);
+    display: flex; flex-direction: column; gap: 4.6cqi;
+    aspect-ratio: 1 / 1.414; padding: 10cqi 9cqi; overflow: hidden;
+    background: #F1F1EF; color: var(--s-ink); border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 24px 50px -30px rgba(0, 0, 0, .7);
+    transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+  }
+  .papers-doc:hover .papers-sheet, .papers-doc:focus-visible .papers-sheet {
+    transform: translateY(-6px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 34px 60px -30px rgba(0, 0, 0, .8);
+  }
+
+  .papers-top {
+    display: flex; align-items: center; gap: 2.4cqi; padding-bottom: 4cqi; margin-bottom: 4cqi; border-bottom: 1px solid var(--s-line);
+    font-size: 5.4cqi; font-weight: 600; letter-spacing: -0.02em;
+    & .mark { width: 7.6cqi; height: 7.6cqi; color: var(--s-ink); }
+  }
+  .papers-title { font-size: 11.4cqi; line-height: 1; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
+  .papers-sub { margin-top: -1.6cqi; margin-bottom: 3cqi; font-size: 5cqi; line-height: 1.3; color: var(--s-ink-2); letter-spacing: -0.01em; white-space: nowrap; }
+
+  /* the last block fills what is left and stops at the bottom margin, like a page */
+  .papers-sheet > :last-child { flex: 1 1 0; min-height: 0; overflow: hidden; }
+
+  /* text drawn as bars: no fake words */
+  .papers-ln { display: grid; gap: 2.5cqi; align-content: start; }
+  .papers-ln i, .papers-ln b { display: block; width: var(--w, 100%); height: 1.5cqi; border-radius: 1cqi; background: var(--s-bar); }
+  .papers-ln b { height: 2.4cqi; background: var(--s-bar-2); margin-block: 1.4cqi .4cqi; }
+  .papers-ln .papers-gap { height: 1.5cqi; background: none; }
+  .papers-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6cqi; }
+  .papers-seal { padding: 4cqi; border-radius: 2.4cqi; outline: 1px dashed var(--s-bar-2); outline-offset: -1px; background: rgba(23, 24, 27, .035);
+    & i { display: block; width: var(--w); height: 2.4cqi; border-radius: 1cqi; background: var(--s-bar-2); } }
+  .papers-code { padding: 4cqi; border-radius: 2cqi; background: rgba(23, 24, 27, .05); }
+  .papers-tab { display: grid; grid-template-columns: 1.4fr 1fr .5fr; border-top: 1px solid var(--s-line);
+    & i { display: block; height: 7.6cqi; border-bottom: 1px solid var(--s-line); position: relative; }
+    & i::after { content: ""; position: absolute; left: 0; top: 50%; width: var(--w); height: 1.5cqi; margin-top: -.75cqi; border-radius: 1cqi; background: var(--s-bar); }
+    & i:nth-child(3n)::after { background: var(--s-bar-2); } }
+
+  .papers-ctas { justify-content: center; margin-top: clamp(48px, 5vw, 72px); }
+
+  @media (max-width: 960px) { .papers-row { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; } }
+}
+html:not([data-theme="dark"]) #build > .v .papers-sheet { background: #FFFFFF; box-shadow: 0 0 0 1px rgba(23, 24, 27, .08), 0 24px 50px -34px rgba(23, 24, 27, .45); }
+@media (prefers-reduced-motion: reduce) {
+  #build > .v .papers-doc:hover .papers-sheet, #build > .v .papers-doc:focus-visible .papers-sheet { transform: none; }
+}
+
+/* ---- footer ---- */
+/* Footer: a split closing panel (the turning dial in characters on its own side, the line and one button
+   on the other), then the night band: the wordmark and three short columns, one quiet line, and the wordmark again,
+   huge in faint characters, cropped by the page's edge. */
+#footer > .v {
+  padding: clamp(20px, 3vw, 40px) 0 0;
+
+  .foot { padding-bottom: var(--pn-open); }
+  .foot-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: clamp(400px, 36vw, 500px); transition: box-shadow .2s var(--ease); }
+  .foot-dial { position: relative; align-self: stretch; min-height: 320px; margin: clamp(24px, 3vw, 40px); }
+  .foot-dial canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: filter .25s var(--ease); }
+  .foot-copy { display: grid; justify-items: start; gap: clamp(28px, 3vw, 40px); padding: clamp(40px, 5vw, 72px) clamp(32px, 5vw, 80px) clamp(40px, 5vw, 72px) 0; }
+  .foot-copy .h2 { text-wrap: balance; max-width: 12em; }
+
+  .foot-foot { position: relative; overflow: hidden; padding-top: clamp(64px, 8vw, 104px); }
+  .foot-map { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; padding-bottom: clamp(56px, 7vw, 88px); }
+  .foot-map .wordmark { justify-self: start; align-self: start; transition: opacity .2s var(--ease); }
+  .foot-col { display: grid; gap: 12px; align-content: start; font-size: var(--t-15); }
+  .foot-col b { font-weight: 500; font-size: var(--t-13); color: var(--ink-3); margin-bottom: 6px; }
+  .foot-col a { color: var(--ink-2); transition: color .15s; justify-self: start; }
+  .foot-col a:hover { color: var(--ink); }
+  .foot-bottom { display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .foot-word { width: 100%; max-width: 1560px; height: clamp(110px, 19vw, 330px); margin: clamp(8px, 2vw, 32px) auto 0; opacity: .32; }
+
+  /* hover: the closing panel's line one step brighter and its dial a touch lighter; links take full ink */
+  .foot-panel:hover { box-shadow: 0 0 0 1px var(--line-3), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent); }
+  .foot-panel:hover .foot-dial canvas { filter: brightness(1.2); }
+  .foot-map .wordmark:hover { opacity: .78; }
+
+  @media (max-width: 900px) {
+    .foot-panel { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .foot-dial { min-height: 0; height: clamp(220px, 62vw, 340px); margin: 28px 28px 0; }
+    .foot-copy { justify-items: center; text-align: center; padding: 8px var(--gut) 48px; }
+    .foot-copy .h2 { max-width: none; }
+    .foot-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .foot-map .wordmark { grid-column: 1 / -1; }
+  }
+  @media (max-width: 420px) {
+    .foot-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
