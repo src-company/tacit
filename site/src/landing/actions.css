@@ -1,0 +1,71 @@
+/* What you can do: six tiles in the app's box style. The name and its line sit top left at reading size; the action's own
+   glyph is drawn large in the tile's lower right, faded into the card colour. Three by two on desktop, two by three on
+   tablets, one column on phones. Hover: the tile lifts 2px, the glyph brightens a little, the name underlines. */
+#actions > .v {
+  padding-block: var(--sec);
+  /* the six tiles span exactly the width of the hero panel (1160px, zoomed like it on large screens) */
+  --act-z: 1;
+  @media (min-width: 1800px) { --act-z: 1.18; }
+  @media (min-width: 2200px) { --act-z: 1.36; }
+  @media (min-width: 2800px) { --act-z: 1.62; }
+
+  .act { display: grid; justify-items: center; gap: clamp(44px, 5vw, 76px); max-width: calc(1160px * var(--act-z) + var(--gut) * 2); }
+  .act-head { display: grid; gap: 18px; justify-items: center; text-align: center; }
+  .act-head .h2, .act-head .lead { text-wrap: balance; }
+  .act-grid {
+    width: 100%; max-width: calc(1160px * var(--act-z));
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  }
+  .act-grid > li { display: grid; }
+  .act-t {
+    display: grid; align-content: start; gap: 10px;
+    min-height: 208px; padding: 26px 26px 24px; overflow: hidden; isolation: isolate;
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .act-n {
+    font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+    text-decoration-color: transparent; transition: text-decoration-color .25s var(--ease);
+  }
+  .act-l { max-width: 21ch; font-size: 15px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+
+  /* the big faded glyph: lower right, partly cropped by the tile edge, never under the text */
+  .act-g {
+    position: absolute; z-index: -1; right: -6%; bottom: -12%;
+    width: 68%; aspect-ratio: 1; max-width: 220px;
+    color: color-mix(in srgb, var(--ink) 9%, transparent);
+    transition: color .35s var(--ease), transform .5s var(--ease);
+  }
+  .act-g svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .act-g svg * { vector-effect: non-scaling-stroke; }
+
+  .act-t:hover, .act-t:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px var(--line-3), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent);
+    .act-g { color: color-mix(in srgb, var(--ink) 17%, transparent); transform: rotate(-4deg); }
+    .act-n { text-decoration-color: currentColor; }
+  }
+  .act-t:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+  @media (min-width: 1800px) {
+    .act-t { min-height: calc(208px * var(--act-z)); padding: calc(26px * var(--act-z)); }
+    .act-n { font-size: calc(22px * var(--act-z)); }
+    .act-l { font-size: calc(15px * var(--act-z)); }
+    .act-g { max-width: calc(200px * var(--act-z)); }
+  }
+  @media (max-width: 980px) {
+    .act-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .act-t { min-height: 196px; padding: 24px; }
+  }
+  @media (max-width: 560px) {
+    .act-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .act-t { min-height: 156px; padding: 24px 24px 22px; gap: 8px; }
+    .act-n { font-size: 21px; }
+    .act-l { max-width: 24ch; }
+    .act-g { width: auto; height: 118%; right: -4%; bottom: -26%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .act-t, .act-g { transition: none; }
+    .act-t:hover, .act-t:focus-visible { transform: none; .act-g { transform: none; } }
+  }
+}

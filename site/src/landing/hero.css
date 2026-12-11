@@ -1,0 +1,48 @@
+/* Hero: the section fills the first screen and centres one panel between the nav and the bottom edge. The panel is
+   about three quarters of the screen tall: the copy, then the art under it. kit-panel.css zooms the layout on big
+   screens; --hero-z mirrors that zoom so the panel keeps the same share of the screen. */
+#hero > .v {
+  --hero-z: 1;
+  --hero-gap: clamp(12px, 1.4vw, 20px);
+  padding: calc(var(--nav-h) + var(--hero-gap)) 0 var(--hero-gap);
+  min-height: 100svh;
+  display: grid; align-content: center;
+
+  .hero-panel {
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+    height: calc(74svh / var(--hero-z));
+    min-height: 470px;
+    transition: box-shadow .2s var(--ease);
+  }
+  .hero-copy {
+    display: grid; justify-items: center; text-align: center;
+    gap: clamp(16px, calc(2.4svh / var(--hero-z)), 26px);
+    padding: clamp(36px, calc(8.6svh / var(--hero-z)), 104px) var(--gut) clamp(16px, calc(3svh / var(--hero-z)), 36px);
+  }
+  .hero-t {
+    font-size: min(var(--t-88), calc(10.4svh / var(--hero-z)));
+    line-height: .98; font-weight: 600; letter-spacing: -0.045em; text-wrap: balance; max-width: 11.5em;
+  }
+  .hero-lead { max-width: 40rem; text-wrap: balance; }
+  .ctas { margin-top: clamp(4px, calc(1.2svh / var(--hero-z)), 12px); }
+  .hero-art { min-height: 130px; }
+
+  /* hover: the panel's line one step brighter, the art a touch lighter; no movement on a panel this large */
+  .hero-art canvas { transition: filter .25s var(--ease); }
+  .hero-panel:hover { box-shadow: 0 0 0 1px var(--line-3), var(--float), inset 0 1px 0 color-mix(in srgb, var(--ink) 4%, transparent); }
+  .hero-panel:hover .hero-art canvas { filter: brightness(1.18); }
+
+  @media (min-width: 1800px) { --hero-z: 1.18; }
+  @media (min-width: 2200px) { --hero-z: 1.36; }
+  @media (min-width: 2800px) { --hero-z: 1.62; }
+
+  @media (max-width: 640px) {
+    .hero-panel { height: auto; min-height: 0; grid-template-rows: auto clamp(190px, 26svh, 240px); }
+    .hero-copy { padding-top: 44px; gap: 18px; }
+    .hero-t { font-size: clamp(38px, 11.4vw, 46px); line-height: 1; }
+    .ctas .btn { flex: 1 1 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero > .v .hero-panel, #hero > .v .hero-art canvas { transition: none; }
+}
