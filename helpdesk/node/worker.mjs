@@ -31,7 +31,7 @@ const DEFAULT_MODEL = 'qwen3.5-4b-q4_k_m';
 export function hardware({ run = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', timeout: 4000, stdio: ['ignore', 'pipe', 'ignore'] }), platform = os.platform(), arch = os.arch(), totalmem = os.totalmem(), cores = os.cpus().length } = {}) {
   const system = { darwin: 'darwin', linux: 'linux', win32: 'windows' }[platform] || '', chip = { arm64: 'arm64', x64: 'x64' }[arch] || '';
   let vram = 0;
-  try { vram = Math.round(String(run('nvidia-smi', ['--query-gpu=memory.total', '--format=csv,noheader,nounits'])).split('\n').map((l) => l.trim()).filter(Boolean).map(Number).filter(Number.isFinite).reduce((a, b) => a + b, 0) / 1024); } catch { /* no NVIDIA GPU, or no driver */ }
+  try { const gpus = String(run('nvidia-smi', ['--query-gpu=memory.total', '--format=csv,noheader,nounits'])).split('\n').map((l) => l.trim()).filter(Boolean).map(Number).filter(Number.isFinite); vram = gpus.length ? Math.round(Math.max(...gpus) / 1024) : 0; } catch { /* no NVIDIA GPU, or no driver */ }
   return { ram: Math.round(totalmem / 2 ** 30), vram, cores, os: system, arch: chip, unified: system === 'darwin' && chip === 'arm64' };
 }
 let HW = null;   // asked once: it does not change while the node runs

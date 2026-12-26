@@ -25,7 +25,8 @@ check('jobs this node will not run: no id, a long id, no messages, five messages
 // ── hardware: what the node says of its machine ──
 { const nv = (text) => () => text; const fake = (o) => hardware({ platform: 'linux', arch: 'x64', totalmem: 64 * 2 ** 30, cores: 16, ...o });
   const a = fake({ run: nv('24564\n24564\n') });
-  check('hardware: memory in GB, GPU memory summed over the GPUs, cores, system and chip', a.ram === 64 && a.vram === 48 && a.cores === 16 && a.os === 'linux' && a.arch === 'x64' && a.unified === false, JSON.stringify(a));
+  check('hardware: memory in GB, the largest GPU memory (a model is held whole on one GPU), cores, system and chip', a.ram === 64 && a.vram === 24 && a.cores === 16 && a.os === 'linux' && a.arch === 'x64' && a.unified === false, JSON.stringify(a));
+  check('hardware: two 12 GB GPUs report 12, not 24, so the node is not sized as big', fake({ run: nv('12288\n12288\n') }).vram === 12);
   check('hardware: no nvidia-smi (it throws) means no GPU memory, and a blank or odd reply adds none', fake({ run: () => { throw new Error('not found'); } }).vram === 0 && fake({ run: nv('') }).vram === 0 && fake({ run: nv('N/A\n[Not Supported]\n') }).vram === 0);
   const m = fake({ platform: 'darwin', arch: 'arm64', totalmem: 16 * 2 ** 30, cores: 8, run: () => { throw new Error('x'); } });
   check('hardware: Apple silicon shares its memory; an Intel Mac or a Linux box on arm does not', m.os === 'darwin' && m.unified === true && m.vram === 0 && fake({ platform: 'darwin', arch: 'x64', run: nv('') }).unified === false && fake({ platform: 'linux', arch: 'arm64', run: nv('') }).unified === false);
