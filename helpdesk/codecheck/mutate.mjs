@@ -33,17 +33,45 @@ export const MUTATIONS = [
   { kind: 'drop-not', lens: 'any', re: /\(!(?=[\w(])/g, to: () => '(', say: 'the condition is the wrong way round' },
 ];
 
-// the line with the insides of strings, template literals, regex-free comments blanked (same length), so a pattern cannot match inside them
+// the line with the insides of strings, template literals, comments and regex literals blanked (same length), so a pattern cannot match inside them.
+// A regex is told from division by what stands before the slash: after an operator, an opener or a keyword a slash opens a regex; after a name, a number
+// or a closer it divides. Getting it wrong either way only costs a plant (a blanked division hides its operands; a missed regex is the old behaviour).
+const REGEX_AFTER = new Set('=(:,!&|?{};[]+-*%<>~^');
+const REGEX_WORDS = new Set(['return', 'typeof', 'case', 'in', 'of', 'new', 'delete', 'void', 'do', 'else', 'yield', 'await']);
 export function mask(line) {
-  let out = '', q = null;
+  let out = '', q = null, block = false, regex = false, cls = false, prev = '';
   for (let i = 0; i < line.length; i++) {
-    const c = line[i];
-    if (q) { if (c === '\\') { out += '\0\0'; i++; continue; } if (c === q) { q = null; out += c; } else out += '\0'; continue; }
-    if (c === '"' || c === "'" || c === '`') { q = c; out += c; continue; }
-    if (c === '/' && line[i + 1] === '/') { out += '\0'.repeat(line.length - i); break; }
+    const c = line[i], n = line[i + 1];
+    if (q) { if (c === '\\') { out += '\0\0'; i++; continue; } if (c === q) { q = null; out += c; prev = c; } else out += '\0'; continue; }
+    if (block) { if (c === '*' && n === '/') { out += '\0\0'; i++; block = false; } else out += '\0'; continue; }
+    if (regex) {
+      if (c === '\\') { out += '\0\0'; i++; continue; }
+      if (c === '[') cls = true; else if (c === ']') cls = false;
+      else if (c === '/' && !cls) { regex = false; out += c; prev = c; continue; }
+      out += '\0'; continue;
+    }
+    if (c === '"' || c === "'" || c === '`') { q = c; out += c; prev = c; continue; }
+    if (c === '/' && n === '/') { out += '\0'.repeat(line.length - i); break; }
+    if (c === '/' && n === '*') { block = true; out += '\0\0'; i++; continue; }
+    if (c === '/' && (prev === '' || REGEX_AFTER.has(prev) || REGEX_WORDS.has(prev))) { regex = true; cls = false; out += c; continue; }
     out += c;
+    if (c === ' ' || c === '\t') continue;
+    if (/[\w$]/.test(c)) { const w = out.match(/[\w$]+$/); prev = w ? w[0] : c; } else prev = c;
   }
   return out;
+}
+// whether the line ends inside a /* … */ comment that started on it or an earlier line (strings are skipped, so a /* inside one does not count)
+function endsInBlock(line, inBlock) {
+  let q = null, block = inBlock;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i], n = line[i + 1];
+    if (q) { if (c === '\\') i++; else if (c === q) q = null; continue; }
+    if (block) { if (c === '*' && n === '/') { block = false; i++; } continue; }
+    if (c === '"' || c === "'" || c === '`') { q = c; continue; }
+    if (c === '/' && n === '/') break;
+    if (c === '/' && n === '*') { block = true; i++; }
+  }
+  return block;
 }
 // swap-network works on the quoted word itself, so it reads the unmasked line
 const candidatesIn = (line, lens) => {
@@ -69,7 +97,11 @@ export function parses(src) {
 // if it has none there (never, with strict). -> { src (the changed file), line, orig, mut, kind, lens, say } or null.
 export function plant(src, { start = 1, end = Infinity, lens = null, strict = false, rand = Math.random, tries = 8 } = {}) {
   const lines = src.split('\n'), cands = [];
-  for (let i = Math.max(1, start) - 1; i < Math.min(lines.length, end); i++) {
+  let inBlock = false;
+  for (let i = 0; i < Math.min(lines.length, end); i++) {
+    const wasInBlock = inBlock;
+    inBlock = endsInBlock(lines[i], inBlock);
+    if (i < Math.max(1, start) - 1 || wasInBlock) continue;   // a line that starts inside a block comment is never planted on
     if (/^\s*(?:\/\/|\*|\/\*)/.test(lines[i])) continue;
     for (const c of candidatesIn(lines[i], lens)) cands.push({ i, ...c });
   }
