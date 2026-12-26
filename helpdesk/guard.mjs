@@ -14,5 +14,9 @@ export function looksLikeSeed(text) {
 }
 // A key written in pieces: hex groups of 8 or more next to each other that come to 64 hex digits or more (an address, 40 digits, is not a piece).
 const HEX_RUN = /(?:\b(?:0x)?[0-9a-f]{8,}\b[\s,;:|_\-/]*){2,}/gi;
-const splitKey = (text) => (String(text).match(HEX_RUN) || []).some((run) => { const g = run.match(/[0-9a-f]{8,}/gi).map((x) => x.replace(/^0x/i, '')); return !g.some((x) => x.length === 40) && g.join('').length >= 64; });
+const splitKey = (text) => { const t = String(text); return (t.match(HEX_RUN) || []).some((run) => { const g = run.match(/[0-9a-f]{8,}/gi).map((x) => x.replace(/^0x/i, '')); if (g.some((x) => x.length === 40)) return false; const total = g.join('').length; if (total !== 64) return total > 64;
+  // Exactly 64 as two 32-hex values side by side is usually two hashes in one question, not one key in two pieces — unless the join is a deliberate
+  // split mark (- | _ / ; :) or the text itself calls it a key. A plain space or comma between two complete values is left alone.
+  if (g.length === 2 && g[0].length === 32 && g[1].length === 32) return /[-|_\/;:]/.test(run.replace(/[0-9a-fx]/gi, '')) || /\b(key|private|secret|seed|mnemonic)\b/i.test(t);
+  return true; }); };
 export const looksLikeSecret = (text) => looksLikeSeed(text) || KEY_RE.test(text) || splitKey(text);
