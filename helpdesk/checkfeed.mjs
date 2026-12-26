@@ -37,7 +37,7 @@ export const weightOf = (row, skill) => (row.tier === 'big' ? 1.5 : 1) * (skill.
 
 // The state of one finding from its votes (the latest of each machine): CONFIRMED, REFUTED, UNCLEAR (a full panel and no decision) or PENDING.
 export function decide(voteRows, skill, { panel = 3, quorum = 2 } = {}) {
-  const latest = new Map(); for (const r of voteRows) latest.set(r.node || r.miner, r);
+  const latest = new Map(); for (const r of voteRows) { const who = r.node || r.miner; if (who) latest.set(who, r); }   // a row naming no machine and no address cannot be one machine's vote, let alone several collapsed into one
   let yes = 0, no = 0; const counts = { real: 0, false: 0, unsure: 0 };
   for (const r of latest.values()) { const w = weightOf(r, skill); if (r.vote === 'real') { yes += w; counts.real++; } else if (r.vote === 'false') { no += w; counts.false++; } else counts.unsure++; }
   const n = latest.size;

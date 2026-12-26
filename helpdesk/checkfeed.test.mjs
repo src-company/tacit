@@ -45,6 +45,7 @@ const mkFeed = (o = {}) => makeCheckFeed({ source: () => SRC, sample: () => ({ f
   check('a big machine counts 1.5, so a big and a small machine confirm', D([vote('f', 'a', 'real', { tier: 'big' }), vote('f', 'b', 'real')]).state === 'confirmed' && D([vote('f', 'a', 'real', { tier: 'big' })]).yes === 1.5);
   check('a machine with no skill carries no weight', D([vote('f', 'a', 'real'), vote('f', 'b', 'real')], {}).state === 'confirmed' && decide([vote('f', 'a', 'real'), vote('f', 'b', 'real')], new Map([['a', 0], ['b', 0]])).state === 'pending');
   check('the quorum and the panel are settings', D([vote('f', 'a', 'real'), vote('f', 'b', 'real')], { quorum: 3 }).state === 'pending' && D([vote('f', 'a', 'unsure')], { panel: 1 }).state === 'unclear');
+  check('a vote with no machine and no address is not counted at all', (() => { const r = D([{ id: 'f', vote: 'real' }, { id: 'f', vote: 'real' }, vote('f', 'a', 'real')]); return r.n === 1 && r.yes === 1 && r.state === 'pending'; })());
 }
 
 // --- real jobs
